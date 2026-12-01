@@ -99,7 +99,7 @@ fbq('track', 'PageView');
 <tr><td>History charts</td><td>Walmart price and Buy Box history from daily snapshots</td><td>Amazon historical sales data and price changes</td></tr>
 <tr><td>Keyword research</td><td>No</td><td>Yes, for Amazon</td></tr>
 <tr><td>Tracking</td><td>Tracked products with push alerts</td><td>Product Tracker</td></tr>
-<tr><td>Phone barcode scanning</td><td>Android app (iPhone not out yet)</td><td>Check their site</td></tr>
+<tr><td>Phone barcode scanning</td><td>iPhone and Android apps</td><td>Check their site</td></tr>
 <tr><td>Price</td><td>14-day free trial</td><td>Starter $49/month ($29/month billed yearly); Growth Accelerator $79/month ($49 yearly); Brand Owner + CI $149/month ($129 yearly). No free trial; 7-day money-back guarantee</td></tr>
 </tbody></table></div>
 
@@ -145,14 +145,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

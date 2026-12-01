@@ -110,7 +110,7 @@ fbq('track', 'PageView');
 <h3>1. Margenos: best for resellers checking whether a product will sell</h3>
 <p>Margenos is made only for Walmart Marketplace. Open any Walmart.com product with the <a href="/walmart-chrome-extension/">Chrome extension</a>, or scan a barcode in a store with the <a href="/walmart-scanner-app/">Android app</a>, and you see referral and WFS fees, profit, ROI, the most you can pay and your breakeven, with quantity, prep cost and WFS storage months built in. You also get a <a href="/walmart-sales-estimator/">sales estimate</a> labeled with its source (or "not enough data"), every competing seller with stock counts, total stock across sellers, WFS vs seller-fulfilled per offer, and who wins the Buy Box.</p>
 <p>Price and Buy Box history charts come from Margenos's own daily snapshots. Tracked products send push alerts when prices move, sellers sell out, or sellers or Walmart join or leave. Margenos shows raw numbers rather than "safe" or "risky" labels, so you make the call. You don't need a Walmart seller account. Our guide to <a href="/will-it-sell-on-walmart/">checking if a product will sell on Walmart</a> walks through how to read the numbers.</p>
-<p><b>Where it's weaker:</b> it only covers Walmart, it doesn't do keyword research, ads or bookkeeping, and the iPhone app isn't out yet.</p>
+<p><b>Where it's weaker:</b> it only covers Walmart, and it doesn't do keyword research, ads or bookkeeping.</p>
 
 <h3>2. WAMP (SellerAmp)</h3>
 <p>WAMP is SellerAmp's Walmart sourcing extension, aimed at retail arbitrage, online arbitrage and wholesale. Its site lists a profit calculator with Walmart fees, price and Buy Box history charts, Buy Box analysis, a badges panel, competing offers with stock, storefront search and Google Sheets export. It can launch SellerAmp SAS to compare the Amazon listing side by side. The beta plan is listed at $0 a month, and its site tells people who aren't selling yet to become a Walmart seller first. We didn't find barcode scanning or push alerts listed. See our full <a href="/wamp-alternative/">Margenos vs WAMP comparison</a>.</p>
@@ -172,14 +172,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

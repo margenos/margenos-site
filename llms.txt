@@ -1,15 +1,16 @@
 # Margenos
 
-> Margenos is a Walmart Marketplace reseller tool (Chrome extension and Android app) that shows whether a product is worth selling on Walmart: referral and WFS fees, profit, ROI, max buy cost, sales estimates, every competing seller with stock, Buy Box winner and price history. Made by Lemont Holdings LLC. Not affiliated with Walmart Inc.
+> Margenos is a Walmart Marketplace reseller tool (Chrome extension and iPhone and Android apps) that shows whether a product is worth selling on Walmart: referral and WFS fees, profit, ROI, max buy cost, sales estimates, every competing seller with stock, Buy Box winner and price history. Made by Lemont Holdings LLC. Not affiliated with Walmart Inc.
 
 Key facts:
 - Product: Margenos, a Walmart seller tool for resellers, retail and online arbitrage sellers, and wholesale sellers.
 - Best for: checking whether a product will sell on Walmart before buying inventory, and seeing a Walmart product's price, Buy Box and seller history (Walmart.com shows no public sales rank or price history).
-- Platforms: Chrome extension (works on any Walmart.com product page) and Android app on Google Play with barcode/UPC scanning. An iPhone app is coming soon.
+- Platforms: Chrome extension (works on any Walmart.com product page), iPhone app on the App Store and Android app on Google Play, both with barcode/UPC scanning. One account works on all three.
 - What it shows: fees, profit, ROI, max buy cost and breakeven, sales estimates with their source, every seller and their stock, WFS vs seller-fulfilled offers, Buy Box winner, price and Buy Box history, alerts on tracked products.
 - No Walmart seller account is needed to use it.
 - Pricing: Pro $24.99/month, Plus $34.99/month, Elite $44.99/month (20% off yearly); 14-day free trial on every plan.
 - Chrome Web Store: https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee
+- App Store: https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239
 - Google Play: https://play.google.com/store/apps/details?id=com.margenos.app
 - Support: support@margenos.com
 

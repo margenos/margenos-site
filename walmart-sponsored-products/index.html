@@ -162,14 +162,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

@@ -85,7 +85,7 @@ fbq('track', 'PageView');
 <section style="padding-top:0"><div class="wrap art">
 <p><b>Profit Bandit is a barcode scanner for Amazon sellers.</b> The <a href="https://apps.apple.com/us/app/profit-bandit/id472190829" rel="nofollow noopener" target="_blank">Profit Bandit App Store listing</a> says it's made by SellerEngine Software, calculates profit including Amazon referral, closing and FBA fees, shows Keepa price history, and supports several Amazon marketplaces. It starts with 10 free scans, and a Pro monthly subscription adds Bluetooth scanners, alerts and restriction warnings.</p>
 <p>It's built around Amazon's fee schedule and Amazon's offers. Walmart charges different referral fees, WFS fulfillment fees by weight, and has a different Buy Box and seller list, so an Amazon profit number can be far off for Walmart.</p>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 
 <h2>Profit Bandit vs Margenos</h2>
 <table><thead><tr><th></th><th>Profit Bandit</th><th>Margenos</th></tr></thead><tbody>
@@ -120,14 +120,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

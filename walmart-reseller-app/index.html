@@ -102,7 +102,7 @@ fbq('track', 'PageView');
 
 <h2>Walmart reseller apps compared</h2>
 <div class="tbl"><table class="cmp"><thead><tr><th>App</th><th>Made for</th><th>Barcode scanning</th><th>Walmart fees and profit</th><th>Sellers and Buy Box</th><th>Price</th></tr></thead><tbody>
-<tr><td><b>Margenos</b></td><td>Sourcing for Walmart Marketplace</td><td>Yes, Android app; iPhone not yet. Plus a Chrome extension</td><td>Yes: referral and WFS fees, profit, ROI, max buy cost</td><td>Every seller with stock; Buy Box winner and history</td><td>From $24.99/month, 14-day free trial</td></tr>
+<tr><td><b>Margenos</b></td><td>Sourcing for Walmart Marketplace</td><td>Yes, iPhone and Android apps. Plus a Chrome extension</td><td>Yes: referral and WFS fees, profit, ROI, max buy cost</td><td>Every seller with stock; Buy Box winner and history</td><td>From $24.99/month, 14-day free trial</td></tr>
 <tr><td><b>WAMP</b> (SellerAmp)</td><td>Sourcing for Walmart Marketplace</td><td>Not listed on wamp.com (Chrome extension)</td><td>Profit calculator with selling costs</td><td>Competitor view and charts</td><td>Beta $0/month; Pro "coming soon"</td></tr>
 <tr><td><b>Walmart Seller app</b></td><td>Running an existing Walmart store</td><td>Yes, to find catalog items and check if they're restricted</td><td>Not listed for sourcing</td><td>Not listed</td><td>Free for enrolled US Marketplace sellers</td></tr>
 <tr><td><b>Scan Profit</b></td><td>Sourcing for Amazon</td><td>Yes</td><td>No (Amazon fees)</td><td>Amazon data</td><td>Free to use, optional subscriptions</td></tr>
@@ -111,7 +111,7 @@ fbq('track', 'PageView');
 <p>Competitor details come from each company's site or app store listing, November 2026. Features and prices change; check their sites. Trademarks belong to their owners. Margenos is not affiliated with any of them or with Walmart.</p>
 
 <h3>Margenos: Android app and Chrome extension</h3>
-<p>Margenos is built only for Walmart. Scan a barcode in the store with the <a href="/walmart-scanner-app/">Android scanner app</a>, or open any Walmart.com product with the <a href="/walmart-chrome-extension/">Chrome extension</a>, and you see Walmart fees, profit, ROI, max buy cost and breakeven, a sales estimate labeled with its source (or "not enough data"), every competing seller with stock counts, total stock, WFS vs seller-fulfilled per offer, the Buy Box winner, and price and Buy Box history from Margenos's own daily snapshots. Push alerts watch tracked items for price moves, stock-outs, and sellers or Walmart joining or leaving. You don't need a Walmart seller account to use it. <b>Where it's weaker:</b> no iPhone app yet, Walmart only, and it doesn't manage your orders or listings. Plans are on the <a href="/pricing/">pricing</a> page.</p>
+<p>Margenos is built only for Walmart. Scan a barcode in the store with the <a href="/walmart-scanner-app/">Android scanner app</a>, or open any Walmart.com product with the <a href="/walmart-chrome-extension/">Chrome extension</a>, and you see Walmart fees, profit, ROI, max buy cost and breakeven, a sales estimate labeled with its source (or "not enough data"), every competing seller with stock counts, total stock, WFS vs seller-fulfilled per offer, the Buy Box winner, and price and Buy Box history from Margenos's own daily snapshots. Push alerts watch tracked items for price moves, stock-outs, and sellers or Walmart joining or leaving. You don't need a Walmart seller account to use it. <b>Where it's weaker:</b> Walmart only, and it doesn't manage your orders or listings. Plans are on the <a href="/pricing/">pricing</a> page.</p>
 
 <h3>WAMP: SellerAmp's Walmart extension</h3>
 <p>WAMP is SellerAmp's separate Walmart tool. Its site lists a $0 Beta plan ("Free for life!") with a profit calculator, charts and basic sales trends, and a Pro plan marked "coming soon". It also mentions Google Sheets integration. It's a sensible no-cost start for online sourcing if you're already a Walmart seller; its site tells non-sellers to become a Walmart seller first. Its site doesn't mention a phone app or barcode scanning, so check before relying on it in stores. More in <a href="/does-selleramp-work-for-walmart/">does SellerAmp work for Walmart?</a> and <a href="/wamp-alternative/">Margenos vs WAMP</a>.</p>
@@ -161,14 +161,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

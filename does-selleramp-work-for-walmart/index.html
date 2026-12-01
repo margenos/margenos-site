@@ -110,7 +110,7 @@ fbq('track', 'PageView');
 <tr><td>Marketplace</td><td>Amazon (7 marketplaces)</td><td>Walmart US</td><td>Walmart US</td></tr>
 <tr><td>Made by</td><td>SellerAmp</td><td>SellerAmp</td><td>Lemont Holdings LLC</td></tr>
 <tr><td>Chrome extension</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Phone app with barcode scanning</td><td>Yes</td><td>Not listed on wamp.com</td><td>Yes, Android on Google Play; iPhone not yet</td></tr>
+<tr><td>Phone app with barcode scanning</td><td>Yes</td><td>Not listed on wamp.com</td><td>Yes, iPhone and Android</td></tr>
 <tr><td>Walmart referral and WFS fees</td><td>No (Amazon fees)</td><td>Profit calculator with selling costs</td><td>Yes, by category and weight</td></tr>
 <tr><td>Competing sellers</td><td>Amazon offers</td><td>Yes</td><td>Every seller with stock counts and WFS or seller-fulfilled</td></tr>
 <tr><td>History charts</td><td>Amazon data</td><td>Yes (charts)</td><td>Price, Buy Box and stock history from daily snapshots</td></tr>
@@ -162,14 +162,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

@@ -85,7 +85,7 @@ fbq('track', 'PageView');
 <section style="padding-top:0"><div class="wrap art">
 <p><b>Scoutly is an Amazon scouting app; Margenos is the Walmart one.</b> According to the <a href="https://apps.apple.com/us/app/scoutly/id511248011" rel="nofollow noopener" target="_blank">Scoutly App Store listing</a>, Scoutly is made by ASellerTool, pairs with the TurboLister listing software, and checks Amazon pricing. It can download a pricing database to your phone so you can scan without an internet connection, for Amazon US, Canada and the UK, and its live search covers several Amazon marketplaces. Plans are paid monthly through in-app purchase.</p>
 <p>None of that tells you what an item will do on Walmart.com. Walmart has its own referral fees, its own fulfillment (WFS) fees, its own Buy Box and its own set of competing sellers. If Walmart Marketplace is where you sell, or where you want to start, you need numbers from Walmart.</p>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 
 <h2>Scoutly vs Margenos</h2>
 <table><thead><tr><th></th><th>Scoutly</th><th>Margenos</th></tr></thead><tbody>
@@ -95,7 +95,7 @@ fbq('track', 'PageView');
 <tr><td>Competing sellers and stock</td><td>Amazon offers</td><td>Every Walmart seller with stock</td></tr>
 <tr><td>Sales estimate</td><td>Amazon sales rank</td><td>Monthly Walmart sales estimate</td></tr>
 <tr><td>Browser extension for Walmart.com</td><td>No</td><td><a href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener">Yes, Chrome</a></td></tr>
-<tr><td>Phone app</td><td>iPhone</td><td>Android (iPhone in review)</td></tr>
+<tr><td>Phone app</td><td>iPhone</td><td>iPhone and Android</td></tr>
 </tbody></table>
 
 <h2>Which one should you use?</h2>
@@ -121,14 +121,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

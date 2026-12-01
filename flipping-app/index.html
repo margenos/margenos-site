@@ -103,7 +103,7 @@ fbq('track', 'PageView');
 <p>See our comparisons: <a href="/scoutly-alternative/">Scoutly</a>, <a href="/profit-bandit-alternative/">Profit Bandit</a>, <a href="/scoutify-alternative/">Scoutify</a> and <a href="/does-selleramp-work-for-walmart/">SellerAmp</a>.</p>
 
 <h2>Flipping onto Walmart with Margenos</h2>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 <p>A typical run: scan clearance items in the store, pass on anything under your target ROI, check the seller count and sales estimate on the rest, and buy. Our guides on <a href="/walmart-clearance-reselling/">Walmart clearance reselling</a> and <a href="/retail-arbitrage/">retail arbitrage</a> walk through it. Before you buy, run the numbers in the <a href="/arbitrage-calculator/">flip calculator</a>.</p>
 </div></section>
 <section><div class="wrap"><h2>Questions</h2><div class="faq"><details><summary>What is the best flipping app?</summary><p>It depends on where you sell. Amazon sellers use Amazon scanner apps like Scoutly or Profit Bandit. Walmart Marketplace sellers use a Walmart tool like Margenos, which shows Walmart fees, profit, sales and competing sellers.</p></details><details><summary>What should a flipping app show?</summary><p>Profit after all marketplace and fulfillment fees, ROI, the most you can pay, how fast the item sells, who else is selling it, and its price history.</p></details><details><summary>Is there a flipping app for Walmart?</summary><p>Yes. Margenos is built for Walmart Marketplace. Scan a barcode with the Android app or open a listing with the Chrome extension.</p></details><details><summary>Can I flip Walmart clearance items?</summary><p>Yes. Many resellers buy Walmart clearance and resell it online. Check the item is not restricted and that the profit after fees is worth it before you buy.</p></details><details><summary>Does Margenos have a trial?</summary><p>Yes. Every plan starts with a 14-day free trial.</p></details></div></div></section>
@@ -125,14 +125,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

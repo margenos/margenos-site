@@ -102,7 +102,7 @@ fbq('track', 'PageView');
 <p>A reseller scanner app looks up a product by barcode or listing and shows what it sells for, what the marketplace takes in fees, and what's left for you. This is the app that saves you the most money, because it stops bad buys.</p>
 
 <h3>Margenos (Walmart Marketplace)</h3>
-<p>Margenos is built only for Walmart Marketplace. The <a href="/walmart-chrome-extension/">Chrome extension</a> works on any Walmart.com product page, and the <a href="/walmart-scanner-app/">Android app</a> scans barcodes in stores. It shows Walmart referral and WFS fees, profit, ROI, the most you can pay, a <a href="/walmart-sales-estimator/">sales estimate</a> labeled with its source, every competing seller with their stock, and who holds the Buy Box. It also tracks products and sends alerts when prices, stock or sellers change. You don't need a Walmart seller account to use it. There's a 14-day free trial; the iPhone app is not out yet.</p>
+<p>Margenos is built only for Walmart Marketplace. The <a href="/walmart-chrome-extension/">Chrome extension</a> works on any Walmart.com product page, and the <a href="/walmart-scanner-app/">Android app</a> scans barcodes in stores. It shows Walmart referral and WFS fees, profit, ROI, the most you can pay, a <a href="/walmart-sales-estimator/">sales estimate</a> labeled with its source, every competing seller with their stock, and who holds the Buy Box. It also tracks products and sends alerts when prices, stock or sellers change. You don't need a Walmart seller account to use it. There's a 14-day free trial, and apps for iPhone and Android.</p>
 
 <h3>Amazon Seller app</h3>
 <p>Amazon's own Seller app is free for registered Amazon sellers on iPhone and Android. You can scan a barcode to see price, competing offers, estimated profit and whether you're allowed to sell the item, and you can manage orders and listings. It's a solid starting point if you only sell on Amazon. Third-party scanners add deeper data such as price history and Buy Box detail.</p>
@@ -165,14 +165,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

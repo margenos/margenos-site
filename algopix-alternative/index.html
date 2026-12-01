@@ -85,7 +85,7 @@ fbq('track', 'PageView');
 <section style="padding-top:0"><div class="wrap art">
 <p><b>Algopix is a cross-marketplace product analysis tool.</b> Its <a href="https://www.capterra.com/p/171462/Algopix/reviews/" rel="nofollow noopener" target="_blank">Capterra profile</a> describes product research for Amazon, eBay and Walmart sellers, and reviewers mention bulk analysis of many products at once. On its <a href="https://marketplace.walmart.com/solutions-providers/algopix" rel="nofollow noopener" target="_blank">Algopix Walmart solution provider page</a>, Algopix also offers listing help for new Walmart sellers.</p>
 <p>That breadth is useful if you're deciding <em>which</em> marketplace to sell on. If you already know Walmart is the channel, Margenos gives you more Walmart detail per item: the exact referral and WFS fees, profit and ROI, breakeven and max buy cost, a sales estimate, every competing seller with stock, and Buy Box and price history.</p>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 
 <h2>Algopix vs Margenos</h2>
 <table><thead><tr><th></th><th>Algopix</th><th>Margenos</th></tr></thead><tbody>
@@ -117,14 +117,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

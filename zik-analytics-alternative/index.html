@@ -85,7 +85,7 @@ fbq('track', 'PageView');
 <section style="padding-top:0"><div class="wrap art">
 <p><b>ZIK Analytics is a product research tool for eBay and Shopify sellers.</b> Its <a href="https://www.zikanalytics.com/ebay" rel="nofollow noopener" target="_blank">ZIK Analytics eBay tools page</a> describes eBay product and competitor research, title building, and a product finder that matches eBay listings to suppliers on Amazon, Walmart, AliExpress, Alibaba and CJ. In other words, Walmart is one of the places ZIK users buy from, to sell somewhere else.</p>
 <p>Margenos is for the opposite direction: selling <em>on</em> Walmart Marketplace. It shows the fees Walmart will charge you, your profit and ROI, a sales estimate for the Walmart listing and every seller you'd be competing with.</p>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 
 <h2>ZIK Analytics vs Margenos</h2>
 <table><thead><tr><th></th><th>ZIK Analytics</th><th>Margenos</th></tr></thead><tbody>
@@ -118,14 +118,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>

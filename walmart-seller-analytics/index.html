@@ -96,7 +96,7 @@ fbq('track', 'PageView');
 </tbody></table>
 
 <h2>Market analytics on every listing with Margenos</h2>
-<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is in App Store review.</p>
+<p><b>What Margenos shows on every Walmart item:</b> the referral and WFS fees, your profit and ROI, breakeven and max buy cost, a monthly sales estimate, every competing seller and their stock, and Buy Box and price history. Scan a barcode with the <a href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener">Android app</a> or open a listing with the <a href="/walmart-chrome-extension/">Chrome extension</a>. The iPhone app is on the App Store.</p>
 <p>Margenos doesn't connect to your Seller Center account, so you can research any product before you list it, or before you're approved to sell. For the full list of tool types, see <a href="/best-walmart-seller-tools/">Walmart seller tools by job</a>.</p>
 </div></section>
 <section><div class="wrap"><h2>Questions</h2><div class="faq"><details><summary>Does Walmart Seller Center have analytics?</summary><p>Yes. Seller Center has analytics and reports for your own sales, orders, traffic and performance.</p></details><details><summary>How do I see sales data for products I don’t sell?</summary><p>Use a sales estimator. Margenos shows a monthly sales estimate, price and Buy Box history, and every competing seller on any Walmart item.</p></details><details><summary>What is the best Walmart analytics tool?</summary><p>It depends on the job. Profit trackers report your own results; research tools like Margenos show the market for any item before you buy.</p></details><details><summary>Do I need to connect my seller account to Margenos?</summary><p>No. Margenos works without connecting a seller account.</p></details><details><summary>Does Margenos have a trial?</summary><p>Yes. Every plan starts with a 14-day free trial.</p></details></div></div></section>
@@ -118,14 +118,14 @@ fbq('track', 'PageView');
 <script src="/assets/help-chat.js" defer></script>
 <script>
   // Install buttons: computers go to the Chrome Web Store, Android phones to Google Play,
-  // iPhones (no iOS app yet) to the account signup.
+  // iPhones to the App Store.
   (function () {
     var ua = navigator.userAgent || '';
     var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) return;
     document.querySelectorAll('a[data-cta="install"]').forEach(function (a) {
       if (android) { a.href = 'https://play.google.com/store/apps/details?id=com.margenos.app'; a.textContent = 'Get the Android app – 14-day free trial'; }
-      else { a.href = '/signup/'; a.removeAttribute('target'); a.textContent = 'Start 14-day free trial'; }
+      else { a.href = 'https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239'; a.textContent = 'Get the iPhone app – 14-day free trial'; }
     });
   })();
 </script>
