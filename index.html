@@ -1084,18 +1084,37 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 
 
 <section class="hv2" id="how-it-works">
+<style>
+.hv2 .c .ph.hs{width:84%;max-width:236px;height:330px;padding:0;border-width:7px;position:relative}
+.hv2 .ph.hs>.pf-scan,.hv2 .ph.hs>.pf-app{position:absolute;inset:0 0 auto 0;height:auto;aspect-ratio:auto;min-height:440px;border-radius:22px 22px 0 0;text-align:left}
+.hv2 .ph.hs>.pf-scan{height:440px}
+.hv2 .ph.hs .pf-scan .ok{bottom:auto;top:300px}
+.pf-app.hx .oh,.pf-app.hx .ol{display:grid;grid-template-columns:1fr 38px 34px;gap:4px;align-items:center}
+.pf-app.hx .oh{font-size:6.8px;font-weight:800;letter-spacing:.08em;color:#5C6B8C;padding:0 6px 4px}.pf-app.hx .oh span+span{text-align:right}
+.pf-app.hx .ol{font-size:9px;padding:6px;border-radius:8px;background:#0E1628;border:1px solid rgba(255,255,255,.06);margin-bottom:4px;color:#DCE4F5}
+.pf-app.hx .ol.bb{background:rgba(57,255,20,.08);border-color:rgba(57,255,20,.35)}
+.pf-app.hx .ol span{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}.pf-app.hx .ol b{text-align:right;font-size:9px}.pf-app.hx .ol b.g{color:#39FF14}
+.pf-app.hx .ol em{font-style:normal;display:grid;place-items:center;min-width:18px;height:13px;border-radius:4px;font-size:6.5px;font-weight:900}
+.pf-app.hx .ol em.wm{background:#0071CE;color:#FFC220}.pf-app.hx .ol em.sf{background:rgba(255,77,94,.16);color:#FF4D5E;border:1px solid rgba(255,77,94,.5)}
+.pf-app.hx .chips{display:flex;gap:4px;margin-top:6px}.pf-app.hx .chips span{font-size:7.5px;font-weight:800;padding:4px 7px;border-radius:999px;background:#111A2E;color:#A9B4D0;border:1px solid rgba(255,255,255,.1)}.pf-app.hx .chips span.on{background:#39FF14;color:#06210A}
+.pf-app.hx .ah .ex{font-size:8px;font-weight:800;color:#39FF14;border:1px solid rgba(57,255,20,.5);border-radius:7px;padding:2px 6px}
+.pf-app.hx .hl{display:flex;align-items:center;gap:7px;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.pf-app.hx .hl .th{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#111A2E;font-size:13px;flex:none}
+.pf-app.hx .hl .nm{flex:1;font-size:8.6px;font-weight:700;color:#F2F6FF;line-height:1.2;overflow:hidden}.pf-app.hx .hl .nm small{display:block;font-size:7px;font-weight:600;color:#5C6B8C}
+.pf-app.hx .hl b{font-size:9.5px}.pf-app.hx .hl b.g{color:#39FF14}.pf-app.hx .hl b.r{color:#FF4D5E}
+.hv2 .ph.hs .pf-app .pr img{width:40px!important;height:40px!important;flex:none}
+.hv2 .ph.hs .pf-app .pr b{font-size:9px}
+.pf-app.hx .ol span{text-overflow:ellipsis}
+.pf-app.hx .ol{font-size:8.5px}
+</style>
+
   <div class="wrap">
     <div class="lead">
       <div class="kicker">How it works</div>
       <h2>Scan it. <em>Know it.</em> Buy it.</h2>
       <p>From the shelf to a yes-or-no in seconds, on your phone or in Chrome.</p>
     </div>
-    <div class="cards">
-      <div class="c"><h3>Scan any barcode <em>in the store</em></h3><p>Point your camera at a UPC. Results in about two seconds.</p><div class="ph"><img src="/assets/app/phone-1.webp" width="470" height="960" loading="lazy" alt="Margenos app scanning a product barcode"></div></div>
-      <div class="c"><h3>Know your profit <em>before you buy</em></h3><p>Profit, ROI and max buy cost after Walmart's fees.</p><div class="ph"><img src="/assets/app/phone-2.webp" width="470" height="960" loading="lazy" alt="Margenos product screen with profit, ROI and fees"></div></div>
-      <div class="c"><h3>Every seller <em>and their price</em></h3><p>See who you're up against, their stock and the Buy Box.</p><div class="ph"><img src="/assets/app/phone-3.webp" width="470" height="960" loading="lazy" alt="Margenos offers table with every seller and price"></div></div>
-      <div class="c"><h3>Every scan <em>saved for later</em></h3><p>Your sourcing history with price and profit, ready to export.</p><div class="ph"><img src="/assets/app/phone-4.webp" width="470" height="960" loading="lazy" alt="Margenos scan history with profit per item"></div></div>
-    </div>
+    <div class="cards"><div class="c"><h3>Scan any barcode <em>in the store</em></h3><p>Point your camera at a UPC. Results in seconds.</p><div class="ph hs"><div class="pf-scan" role="img" aria-label="Margenos app scanning the barcode on a Ruffles Variety Pack"><img src="/assets/scan-real.webp" width="392" height="840" alt=""><div class="top"><b>Scan</b><div class="tabs"><span class="on">Camera</span><span>Photo</span><span>Type it</span></div></div><div class="fr"></div><div class="ls"></div><div class="ok">✓ Barcode found<small>0 28400 77732 2</small></div></div></div></div><div class="c"><h3>Know your profit <em>before you buy</em></h3><p>How many it sells and what you make, after every fee.</p><div class="ph hs"><div class="pf-app" role="img" aria-label="Margenos result: sells 13,900+ a month, profit $1.15 per unit, 23% ROI"><div class="ah"><span>&#8249;</span><b>Product</b><span>&#8599;</span></div><div class="pr"><img src="/assets/ruffles-thumb.webp" width="181" height="182" alt=""><div><b>Ruffles Snacks Mix Variety Pack, 1 oz, 18 ct</b><small>Grocery · 15 offers</small></div></div><div class="big s"><small>EST. SALES</small><b>13,900+<i>/mo</i></b></div><div class="big p"><small>YOUR PROFIT</small><b>$1.15<i>/unit</i></b><em>23% ROI</em></div><div class="row"><div><small>Buy cost</small><b>$5.00</b></div><div><small>Sale</small><b>$10.48</b></div><div><small>Fees</small><b class="o">$4.33</b></div></div><div class="row"><div><small>Max cost</small><b class="g">$6.15</b></div><div><small>Breakeven</small><b>$9.23</b></div><div><small>Sellers</small><b>15</b></div></div></div></div></div><div class="c"><h3>Every seller <em>and their price</em></h3><p>Who you’re up against, and your profit at their price.</p><div class="ph hs"><div class="pf-app hx" role="img" aria-label="Margenos offers: every seller with price and your profit"><div class="ah"><span>&#8249;</span><b>Offers · 15</b><span></span></div><div class="oh"><span>SELLER</span><span>PRICE</span><span>PROFIT</span></div><div class="ol bb"><span><em class="wm">✳</em>Walmart.com</span><b>$10.48</b><b class="g">$1.15</b></div><div class="ol"><span><em class="sf">SF</em>Kwick Clicks</span><b>$14.00</b><b class="g">$4.39</b></div><div class="ol"><span><em class="sf">SF</em>GG MART</span><b>$14.34</b><b class="g">$4.70</b></div><div class="ol"><span><em class="sf">SF</em>Elite Supply</span><b>$14.85</b><b class="g">$5.17</b></div><div class="ol"><span><em class="sf">SF</em>SMOOTHRUN</span><b>$18.00</b><b class="g">$6.81</b></div><div class="ol"><span><em class="sf">SF</em>Fur &amp; Feathers</span><b>$19.71</b><b class="g">$8.26</b></div><div class="ol"><span><em class="sf">SF</em>Zorvanta</span><b>$19.98</b><b class="g">$8.49</b></div><div class="chips"><span class="on">All 15</span><span>Walmart 1</span><span>SF 14</span></div></div></div></div><div class="c"><h3>Every scan <em>saved for later</em></h3><p>Your sourcing history with profit, ready to export.</p><div class="ph hs"><div class="pf-app hx" role="img" aria-label="Margenos scan history with profit per item"><div class="ah"><span>&#8249;</span><b>History</b><span class="ex">Export</span></div><div class="hl"><span class="th">🥔</span><span class="nm">Ruffles Variety Pack 18 ct<small>Today · 15 offers</small></span><b class="g">+$1.15</b></div><div class="hl"><span class="th">🍫</span><span class="nm">Snack Variety Box 30 ct<small>Today · 9 offers</small></span><b class="g">+$3.42</b></div><div class="hl"><span class="th">🧃</span><span class="nm">Juice Box 40 pk<small>Yesterday · 6 offers</small></span><b class="g">+$2.10</b></div><div class="hl"><span class="th">🧻</span><span class="nm">Paper Towels 12 rolls<small>Yesterday · 21 offers</small></span><b class="r">−$0.64</b></div><div class="hl"><span class="th">🍬</span><span class="nm">Candy Mix 2 lb<small>Dec 3 · 4 offers</small></span><b class="g">+$4.05</b></div></div></div></div></div>
     <div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener" data-cta="install">Add to Chrome – 14-day free trial</a><a class="btn ghost" href="/walmart-scanner-app/">Get the phone app</a></div>
   </div>
 </section>
