@@ -809,19 +809,65 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 </section>
 
 
-<section id="how-to-use" style="padding:64px 20px;text-align:center">
-  <h2 style="margin:0 0 8px">See how Margenos works in 60 seconds</h2>
-  <p style="margin:0 auto 24px;max-width:600px;opacity:.8">Install the Chrome extension, open any Walmart product, and type your cost. See profit, ROI, Walmart and WFS fees, max buy cost, every seller and the Buy Box.</p>
-  <div style="position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)">
-    <iframe src="https://www.youtube-nocookie.com/embed/1HS1YHlLirY?rel=0" title="Margenos: see your real Walmart profit before you buy (how it works)" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<section id="how-to-use" class="hw">
+  <style>
+  .hw{padding:88px 20px}
+  .hw .wrap{max-width:1180px;margin:0 auto}
+  .hw .hd{text-align:center;max-width:900px;margin:0 auto 40px}
+  .hw .hd h2{margin:0 0 10px}
+  .hw .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .hw .vid{position:relative;border-radius:20px;padding:1px;background:linear-gradient(135deg,rgba(57,255,20,.6),rgba(77,139,255,.35) 50%,rgba(167,139,250,.5));box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(57,255,20,.45)}
+  .hw .vbox{position:relative;aspect-ratio:16/9;border-radius:19px;overflow:hidden;background:#070C18}
+  .hw .vbox button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+  .hw .vbox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .hw .vbox button:hover img{transform:scale(1.03)}
+  .hw .vbox button::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(5,9,20,0) 30%,rgba(5,9,20,.35))}
+  .hw .play{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#39FF14;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(57,255,20,.5),0 14px 40px rgba(0,0,0,.5);animation:hwPulse 2.2s infinite;transition:transform .25s}
+  .hw .vbox button:hover .play{transform:scale(1.08)}
+  .hw .play svg{margin-left:5px}
+  @keyframes hwPulse{0%{box-shadow:0 0 0 0 rgba(57,255,20,.5),0 14px 40px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 22px rgba(57,255,20,0),0 14px 40px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(57,255,20,0),0 14px 40px rgba(0,0,0,.5)}}
+  .hw .chip{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#F2F6FF;background:rgba(7,12,24,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px}
+  .hw .chip i{width:7px;height:7px;border-radius:50%;background:#FF4D5E}
+  .hw .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hw ol{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:12px}
+  .hw ol::before{content:"";position:absolute;left:31px;top:36px;bottom:36px;width:2px;background:linear-gradient(#39FF14,#4DA3FF 35%,#FFC120 65%,#A78BFA)}
+  .hw-s{position:relative;display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;padding:12px 14px 12px 0}
+  .hw-s .em{--c:57,255,20;position:relative;z-index:1;display:grid;place-items:center;width:62px;height:62px;border-radius:19px;font-size:31px;line-height:1;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),radial-gradient(circle at 30% 20%,rgba(var(--c),.55),rgba(var(--c),.12) 62%,#0B1222 100%),#0B1222;border:1px solid rgba(var(--c),.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -8px 16px rgba(0,0,0,.35),0 10px 26px -10px rgba(var(--c),.8);filter:drop-shadow(0 0 0 transparent);transition:transform .3s}.hw-s .em::before{content:"";position:absolute;z-index:-1;inset:4px 8px auto 8px;height:40%;border-radius:14px 14px 40% 40%;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0));pointer-events:none}.hw-s .em{text-shadow:0 4px 10px rgba(0,0,0,.45)}.hw-s.c1 .em{--c:77,163,255}.hw-s.c2 .em{--c:255,193,32}.hw-s.c3 .em{--c:167,139,250}.hw-s:hover .em{transform:translateY(-3px) rotate(-6deg) scale(1.06)}.hw-s.c1 b small{color:#4DA3FF}.hw-s.c2 b small{color:#FFC120}.hw-s.c3 b small{color:#A78BFA}
+  .hw-s b{display:block;font-size:17px;color:#F2F6FF}
+  .hw-s b small{display:block;font-size:10.5px;letter-spacing:.12em;color:#39FF14;font-weight:800;margin-bottom:2px}
+  .hw-s span{display:block;font-size:14px;line-height:1.5;color:#94A3C4;margin-top:3px}
+  .hw .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .hw .note{font-size:13px;color:#5C6B8C;margin-top:10px}
+  @media(max-width:900px){.hw{padding:64px 18px}.hw .grid{grid-template-columns:1fr;gap:30px}.hw .play{width:68px;height:68px;margin:-34px 0 0 -34px}}
+  </style>
+  <div class="wrap">
+    <div class="hd reveal">
+      <div class="kicker">Watch the walkthrough</div>
+      <h2>See how Margenos works in 60 seconds</h2>
+      <p class="sub">Install the extension, open a Walmart product, type your cost. That's the whole setup.</p>
+    </div>
+    <div class="grid">
+      <div class="vid reveal"><div class="vbox" id="hwVid">
+        <button type="button" aria-label="Play video: how Margenos works" id="hwPlay">
+          <img src="/assets/video-thumb.webp" width="1280" height="720" loading="lazy" alt="Margenos video: every fee worked out, profit and ROI on a Walmart product">
+          <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#06210A"/></svg></span>
+          <span class="chip" aria-hidden="true"><i></i>1 min walkthrough</span>
+        </button>
+      </div></div>
+      <div>
+        <ol><li class="hw-s reveal c0"><span class="em" aria-hidden="true">🚀</span><div><b><small>STEP 1</small>Add it to Chrome</b><span>Install Margenos and start your 14-day free trial. Takes about 30 seconds.</span></div></li><li class="hw-s reveal c1"><span class="em" aria-hidden="true">🛍️</span><div><b><small>STEP 2</small>Open any Walmart product</b><span>Margenos opens right beside the listing. Nothing to copy or paste.</span></div></li><li class="hw-s reveal c2"><span class="em" aria-hidden="true">💰</span><div><b><small>STEP 3</small>Type your cost</b><span>See profit, ROI, breakeven and max cost after every Walmart and WFS fee.</span></div></li><li class="hw-s reveal c3"><span class="em" aria-hidden="true">🕵️</span><div><b><small>STEP 4</small>Check the competition</b><span>Every seller, their stock, who wins the Buy Box, and price history.</span></div></li></ol>
+        <div class="cta reveal">
+          <a class="btn primary" href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener" data-cta="install">Add to Chrome – 14-day free trial</a>
+        </div>
+        <div class="note">Cancel anytime. iPhone and Android apps included.</div>
+      </div>
+    </div>
   </div>
-  <ol style="max-width:600px;margin:24px auto 0;text-align:left;line-height:1.8;opacity:.9">
-    <li>Add Margenos to Chrome and start your 14-day free trial.</li>
-    <li>Open any Walmart.com product page. Margenos opens beside the listing.</li>
-    <li>Type your cost to see profit, ROI, breakeven and max cost after all fees.</li>
-    <li>Check every seller, their stock, the Buy Box and price history.</li>
-  </ol>
+  <script>
+  (function(){var b=document.getElementById('hwPlay');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/1HS1YHlLirY?rel=0&autoplay=1';f.title='Margenos: see your real Walmart profit before you buy (how it works)';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;var v=document.getElementById('hwVid');v.innerHTML='';v.appendChild(f)})})();
+  </script>
 </section>
+
 
 <section id="platform">
   <div class="wrap">
