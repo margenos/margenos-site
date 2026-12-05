@@ -1004,60 +1004,42 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 </section>
 
 
-<section id="features">
+<section id="features" class="fz">
+  <style>
+  .fz .hd{text-align:center;max-width:900px;margin:0 auto 44px}
+  .fz .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fz-c{display:flex;flex-direction:column;border-radius:22px;padding:26px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);transition:transform .3s,border-color .3s}
+  .fz-c:hover{transform:translateY(-4px);border-color:rgba(57,255,20,.4)}
+  .fz-c .em{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;font-size:25px;line-height:1;margin-bottom:16px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),radial-gradient(circle at 30% 20%,rgba(57,255,20,.45),rgba(57,255,20,.08) 65%),#0B1222;border:1px solid rgba(57,255,20,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px -10px rgba(57,255,20,.7)}
+  .fz-c h3{margin:0 0 6px;font-size:20px;color:#F2F6FF}
+  .fz-c p{margin:0 0 20px;color:#94A3C4;font-size:14.5px;line-height:1.55}
+  .fz-c .vz{margin-top:auto;border-radius:14px;background:#0A1222;border:1px solid rgba(255,255,255,.07);padding:14px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+  .fz-c .r{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:#A9B4D0}.fz-c .r b{color:#F2F6FF}.fz-c .r b.n{color:#FF4D5E}
+  .fz-c .r.tot{border-top:1px solid rgba(255,255,255,.08);margin-top:6px;padding-top:10px;font-weight:800;color:#F2F6FF;align-items:center}
+  .fz-c .r.tot b{color:#39FF14;font-size:20px}.fz-c .r.tot em{font-style:normal;font-size:11px;font-weight:900;color:#06210A;background:#39FF14;border-radius:7px;padding:3px 7px;margin-left:6px;vertical-align:3px}
+  .fz-c .big{display:block;font-size:30px;font-weight:900;color:#39FF14;letter-spacing:-.02em}.fz-c .big i{font-style:normal;font-size:13px;color:#9CF58A;margin-left:3px}
+  .fz-c .bars{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:10px}.fz-c .bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#39FF14,rgba(57,255,20,.15))}
+  .fz-c .s{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#C9D3EA;padding:5px 0}.fz-c .s b{margin-left:auto;color:#F2F6FF}
+  .fz-c .p{display:grid;place-items:center;min-width:28px;height:20px;border-radius:6px;font-size:10px;font-weight:900}.fz-c .p.wm{background:#0071CE;color:#FFC220}.fz-c .p.sf{background:rgba(255,77,94,.16);color:#FF4D5E;border:1px solid rgba(255,77,94,.5)}
+  .fz-c .shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0D1526;box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
+  .fz-c .shot img{display:block;width:100%;height:auto}
+  .fz-c .rl{margin-top:auto;margin-bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#5C6B8C}
+  .fz .more{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 0;padding:0}
+  .fz .more li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#C9D3EA;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09)}
+  .fz .cta{display:flex;justify-content:center;margin-top:30px}
+  @media(max-width:960px){.fz .grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+  </style>
   <div class="wrap">
-    <div class="kicker">What you get</div>
-    <h2>Every signal that <span class="grad">moves your margin.</span></h2>
-    <p class="sub">The questions that decide a buy — what it costs to sell, who you're up against, and whether it actually moves — answered in one view.</p>
-    <div class="grid">
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></div>
-        <h3>Instant product lookup</h3>
-        <p>Scan a barcode, search by name or open a listing. Product, price and profit resolve in seconds.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3>True profit, not a guess</h3>
-        <p>Walmart referral fees, WFS fulfillment and storage, your cost and prep — profit, ROI, breakeven and the most you should pay.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></div>
-        <h3>Sales estimates you can check</h3>
-        <p>Built from Walmart's own "sold" badges and stock movement, or from comparable products when Walmart shows nothing.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Every competing seller</h3>
-        <p>Price, stock, and WFS or seller-fulfilled for each offer we can see — tap a seller to open their storefront.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
-        <h3>Buy-box history</h3>
-        <p>See who most often holds the lowest in-stock price — the usual buy-box winner — plus price, offer and stock charts reaching back up to a year.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Chrome extension</h3>
-        <p>The same analysis in a panel beside any Walmart listing, plus a Variations section — every size, pack count or color on the listing with its price and stock, one click to open it. Variations are Chrome-only. It reads only the pages you open and never clicks or buys anything.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-        <h3>Alerts</h3>
-        <p>Price moves, stock-outs, and sellers — or Walmart itself — joining or leaving the products you track.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg></div>
-        <h3>Slow-seller warnings</h3>
-        <p>A clear warning when a product looks slow to sell, so your capital doesn't sit still.</p>
-      </div>
-      <div class="feat tilt reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg></div>
-        <h3>Export anywhere</h3>
-        <p>Send your scans to CSV or straight into Google Sheets — as many sheets as you like, on every plan.</p>
-      </div>
+    <div class="hd reveal">
+      <h2>Every signal that <span class="grad">moves your margin.</span></h2>
+      <p class="sub">The three things that decide a buy, answered in one view.</p>
     </div>
+    <div class="grid"><div class="fz-c reveal"><span class="em" aria-hidden="true">💰</span><h3>Profit after every fee</h3><p>Referral, WFS fulfillment, storage and your cost. Plus the most you should pay.</p><span class="rl">● Real screenshot</span><div class="shot"><img src="/assets/ft-profit.webp" width="614" height="357" loading="lazy" alt="Margenos Quick Info: total fees, total cost, profit $1.15, ROI 23%, margin and breakeven"></div></div><div class="fz-c reveal"><span class="em" aria-hidden="true">📈</span><h3>How many it sells</h3><p>Estimated monthly sales from Walmart’s own badges, plus review growth day by day.</p><span class="rl">● Real screenshot</span><div class="shot"><img src="/assets/ft-sales.webp" width="660" height="375" loading="lazy" alt="Margenos estimated sales 13,900+ a month and review history chart"></div></div><div class="fz-c reveal"><span class="em" aria-hidden="true">🏷️</span><h3>Who you’re up against</h3><p>Every seller’s price and stock, who has the Buy Box, and your profit at their price.</p><span class="rl">● Real screenshot</span><div class="shot"><img src="/assets/ft-offers.webp" width="668" height="396" loading="lazy" alt="Margenos Offers table: Walmart.com and other sellers with stock, price, profit and ROI"></div></div></div>
+    <ul class="more reveal"><li><span aria-hidden="true">⚡</span>Barcode &amp; photo scan</li><li><span aria-hidden="true">🔔</span>Price alerts</li><li><span aria-hidden="true">📊</span>Buy Box history</li><li><span aria-hidden="true">🐢</span>Slow-seller warnings</li><li><span aria-hidden="true">📤</span>Sheets export</li></ul>
+    <div class="cta reveal"><a class="btn primary" href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener" data-cta="install">Add to Chrome – 14-day free trial</a></div>
   </div>
 </section>
+
 
 <section class="honest">
   <div class="wrap">
