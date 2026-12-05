@@ -1194,38 +1194,23 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 
 <section id="blog" class="hb">
   <style>
-.gx{padding:10px 0 80px}
-.gx .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
-.gx .chips a{font-size:14px;font-weight:700;color:#C9D3EA;text-decoration:none;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-.gx .chips a:hover{border-color:#39FF14;color:#fff}
-.gx h2{font-size:30px;margin:46px 0 18px;display:flex;align-items:center;gap:10px}
-.gx .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.gx .feat{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:18px}
-.gc{--c:57,255,20;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#0F1729;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
-.gc:hover{transform:translateY(-4px);border-color:rgba(var(--c),.5);box-shadow:0 24px 50px -30px rgba(var(--c),.7)}
-.gc .cv{position:relative;height:150px;display:grid;place-items:center;background:radial-gradient(120% 120% at 20% 10%,rgba(var(--c),.45),rgba(var(--c),.08) 55%,#0B1222 100%);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden}
-.gc .cv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px)}
-.gc .ce{position:relative;z-index:1;font-size:58px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));transition:transform .3s}
-.gc:hover .ce{transform:scale(1.08) rotate(-6deg)}
-.gc .cl{position:absolute;z-index:1;left:12px;bottom:10px;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c));background:rgba(7,12,24,.75);border-radius:999px;padding:4px 9px}
-.gc.big .cv{height:100%;min-height:230px}.gc.big .ce{font-size:90px}
-.gc .cb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.gc .tags{display:flex;gap:6px;margin-bottom:10px}.gc .tags span{font-size:11.5px;font-weight:700;color:#8FB3FF;background:rgba(77,139,255,.13);border-radius:7px;padding:4px 8px}
-.gc h3{font-size:17px;line-height:1.3;margin:0 0 12px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gc.big h3{font-size:22px;-webkit-line-clamp:3}
-.gc p{margin:0 0 14px;color:#94A3C4;font-size:14px;line-height:1.5}
-.gc .au{display:flex;align-items:center;gap:10px;margin-top:auto}
-.gc .av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#39FF14;color:#06210A;font-weight:900;font-size:15px}
-.gc .au b{display:block;font-size:13px;color:#F2F6FF}.gc .au small{display:block;font-size:12px;color:#7D8BA8}
-.gc.big{display:grid;grid-template-columns:1fr}
-@media(max-width:1000px){.gx .grid{grid-template-columns:repeat(2,1fr)}.gx .feat{grid-template-columns:1fr 1fr}.gx .feat .big{grid-column:1/-1}}
-@media(max-width:560px){.gx .grid,.gx .feat{grid-template-columns:1fr}}
-</style>
-  <style>.hb .hh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.hb .hh h2{margin:0}.hb .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.hb .all{color:#39FF14;font-weight:800;text-decoration:none;font-size:16px}.hb .all:hover{text-decoration:underline}@media(max-width:1000px){.hb .grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.hb .grid{grid-template-columns:1fr}}</style>
+  .hb{padding:96px 0}
+  .hb .hh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}.hb .hh h2{margin:0}.hb .hh p{margin:6px 0 0;color:#94A3C4}
+  .hb .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .hc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#0F1729;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .hc:hover{transform:translateY(-4px);border-color:rgba(57,255,20,.4);box-shadow:0 26px 60px -34px rgba(57,255,20,.6)}
+  .hc .ph{position:relative;aspect-ratio:3/2;overflow:hidden}.hc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.hc:hover .ph img{transform:scale(1.05)}
+  .hc .tag{position:absolute;left:12px;top:12px;font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--c));background:rgba(7,12,24,.82);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px}
+  .hc .bd{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .hc h3{margin:0 0 16px;font-size:17px;line-height:1.32;color:#fff}
+  .hc .au{display:flex;align-items:center;gap:10px;margin-top:auto}.hc .av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#39FF14;color:#06210A;font-weight:900;font-size:14px}
+  .hc .au b{display:block;font-size:13px;color:#F2F6FF}.hc .au small{display:block;font-size:12px;color:#7D8BA8}
+  .hb .all{color:#39FF14;font-weight:800;text-decoration:none;font-size:16px;white-space:nowrap}.hb .all:hover{text-decoration:underline}
+  @media(max-width:1000px){.hb .grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.hb .grid{grid-template-columns:1fr}.hb .hh{flex-direction:column;align-items:flex-start}}
+  </style>
   <div class="wrap">
-    <div class="hh"><h2>Read more from Margenos</h2></div>
-    <div class="grid"><a class="gc" href="/best-items-to-sell-on-walmart/" style="--c:77,163,255"><div class="cv"><span class="ce" aria-hidden="true">🔥</span><span class="cl">Sourcing &amp; arbitrage</span></div><div class="cb"><div class="tags"><span>Sourcing &amp; arbitrage</span><span>Guide</span></div><h3>What sells best on Walmart Marketplace</h3><div class="au"><span class="av">M</span><div><b>Margenos Team</b><small>Nov 29, 2026 · 8 min read</small></div></div></div></a><a class="gc" href="/walmart-seller-fees/" style="--c:255,193,32"><div class="cv"><span class="ce" aria-hidden="true">💰</span><span class="cl">Fees &amp; profit</span></div><div class="cb"><div class="tags"><span>Fees &amp; profit</span><span>Guide</span></div><h3>Walmart seller fees 2026: referral fees by category</h3><div class="au"><span class="av">M</span><div><b>Margenos Team</b><small>Sep 27, 2026 · 11 min read</small></div></div></div></a><a class="gc" href="/retail-arbitrage/" style="--c:77,163,255"><div class="cv"><span class="ce" aria-hidden="true">🛒</span><span class="cl">Sourcing &amp; arbitrage</span></div><div class="cb"><div class="tags"><span>Sourcing &amp; arbitrage</span><span>Guide</span></div><h3>What is retail arbitrage, and does it still work?</h3><div class="au"><span class="av">M</span><div><b>Margenos Team</b><small>Oct 27, 2026 · 8 min read</small></div></div></div></a><a class="gc" href="/walmart-buy-box/" style="--c:45,212,191"><div class="cv"><span class="ce" aria-hidden="true">🏆</span><span class="cl">Listings &amp; Buy Box</span></div><div class="cb"><div class="tags"><span>Listings &amp; Buy Box</span><span>Guide</span></div><h3>How to win the Walmart Buy Box</h3><div class="au"><span class="av">M</span><div><b>Margenos Team</b><small>Nov 29, 2026 · 7 min read</small></div></div></div></a></div>
-    <p style="margin:22px 0 0"><a class="all" href="/guides/">See all 94 guides →</a></p>
+    <div class="hh"><div><h2>Read more from Margenos</h2><p>The guides Walmart sellers read most.</p></div><a class="all" href="/guides/">See all 94 guides →</a></div>
+    <div class="grid"><a class="hc" href="/walmart-third-party-sellers/"><div class="ph"><img src="/assets/guides/cv-offers.webp" width="960" height="640" loading="lazy" alt=""><span class="tag" style="--c:57,255,20">Start selling</span></div><div class="bd"><h3>Walmart third-party sellers: are they legit?</h3><div class="au"><span class="av">M</span><span><b>Margenos Team</b><small>Dec 5, 2026 · 9 min read</small></span></div></div></a><a class="hc" href="/what-is-walmart-marketplace/"><div class="ph"><img src="/assets/guides/cv-hero.webp" width="960" height="640" loading="lazy" alt=""><span class="tag" style="--c:57,255,20">Start selling</span></div><div class="bd"><h3>What is Walmart Marketplace?</h3><div class="au"><span class="av">M</span><span><b>Margenos Team</b><small>Dec 5, 2026 · 8 min read</small></span></div></div></a><a class="hc" href="/how-to-find-products-to-sell-on-walmart/"><div class="ph"><img src="/assets/guides/cv-warehouse.webp" width="960" height="640" loading="lazy" alt=""><span class="tag" style="--c:77,163,255">Sourcing &amp; arbitrage</span></div><div class="bd"><h3>How to find products to sell on Walmart</h3><div class="au"><span class="av">M</span><span><b>Margenos Team</b><small>Dec 4, 2026 · 9 min read</small></span></div></div></a><a class="hc" href="/best-items-to-sell-on-walmart/"><div class="ph"><img src="/assets/guides/cv-store.webp" width="960" height="640" loading="lazy" alt=""><span class="tag" style="--c:77,163,255">Sourcing &amp; arbitrage</span></div><div class="bd"><h3>What sells best on Walmart Marketplace</h3><div class="au"><span class="av">M</span><span><b>Margenos Team</b><small>Nov 29, 2026 · 8 min read</small></span></div></div></a></div>
   </div>
 </section>
 
