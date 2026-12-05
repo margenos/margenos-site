@@ -1041,26 +1041,47 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 </section>
 
 
-<section class="honest">
+<section class="honest hn">
+  <style>
+  .hn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .hn h2{margin:0 0 12px}
+  .hn .sub{margin:0}
+  .hn ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .hn li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#C9D3EA}
+  .hn li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(57,255,20,.14);border:1px solid rgba(57,255,20,.45);color:#39FF14;font-style:normal;font-size:13px;font-weight:900;margin-top:1px}
+  .hn .cmp2{display:flex;flex-direction:column;gap:14px}
+  .hn .bx{border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+  .hn .bx small{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#7D8BA8;margin-bottom:8px}
+  .hn .bx .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .hn .bx .row span{font-size:14px;color:#A9B4D0}
+  .hn .bx .row b{font-size:26px;font-weight:900;letter-spacing:-.02em;color:#F2F6FF}
+  .hn .bx .src{margin-top:8px;font-size:12.5px;color:#7D8BA8}
+  .hn .bx.bad{opacity:.75}.hn .bx.bad b{text-decoration:line-through;text-decoration-color:#FF4D5E;text-decoration-thickness:2px;color:#94A3C4}
+  .hn .bx.bad small em{font-style:normal;color:#FF4D5E}
+  .hn .bx.good{border-color:rgba(57,255,20,.4);background:linear-gradient(180deg,rgba(57,255,20,.08),rgba(57,255,20,.015));box-shadow:0 24px 60px -36px rgba(57,255,20,.6)}
+  .hn .bx.good small em{font-style:normal;color:#39FF14}.hn .bx.good b{color:#39FF14}
+  .hn .bx.good .src b{font-size:12.5px;color:#C9D3EA;font-weight:700;letter-spacing:0}
+  .hn .bx.none b{color:#94A3C4;font-size:20px}
+  @media(max-width:900px){.hn .wrap{grid-template-columns:1fr;gap:34px}}
+  </style>
   <div class="wrap">
-    <div>
-      <div class="kicker">Numbers you can trust</div>
-      <h2>Estimates built on real signals.</h2>
-      <p class="sub" style="margin-bottom:0">A single sales number with no source is how a "profitable" buy becomes a garage full of stock. Margenos builds estimates from Walmart's own sales badges and stock movement — and when there's nothing to base one on, we tell you instead of guessing.</p>
-      <ul class="checks">
-        <li>Measured beats modelled: Walmart's own sales badges and stock movement come first.</li>
-        <li>Category figures are labelled as the category — never passed off as the product.</li>
-        <li>Unknown shipping weight? We ask for it instead of assuming.</li>
+    <div class="reveal">
+      <h2>Sales numbers you can <span class="grad">actually trust.</span></h2>
+      <p class="sub">A sales number with no source is how a “sure thing” becomes a garage full of stock. Margenos shows where every estimate comes from, and tells you when there isn’t enough data.</p>
+      <ul>
+        <li><i>✓</i>Walmart’s own sales badges and stock changes come first.</li>
+        <li><i>✓</i>Every estimate shows its source, right next to the number.</li>
+        <li><i>✓</i>Not enough data? We say so instead of guessing.</li>
       </ul>
     </div>
-    <div class="compare reveal" aria-label="Example of a guessed figure versus an honest one">
-      <div class="cmp bad"><div><small>A number with no source</small>Estimated sales</div><div class="v">1,500 / mo</div></div>
-      <div class="cmp good"><div><small>Margenos · measured</small>Walmart sales badge</div><div class="v g">100+ sold last month</div></div>
-      <div class="cmp good"><div><small>Margenos · estimated</small>Estimated sales</div><div class="v" style="color:var(--blue)">~80 / mo</div></div>
-      <div class="cmp good"><div><small>Margenos · nothing to go on</small>Estimated sales</div><div class="v" style="color:var(--muted)">Not enough data</div></div>
+    <div class="cmp2 reveal" aria-label="Example: a sales number with no source versus a Margenos estimate with its source">
+      <div class="bx bad"><small><em>✕</em> TYPICAL TOOL</small><div class="row"><span>Est. sales</span><b>1,500/mo</b></div><div class="src">No source. No way to check it.</div></div>
+      <div class="bx good"><small><em>✓</em> MARGENOS · RUFFLES 18-PACK</small><div class="row"><span>Est. sales</span><b>13,900+/mo</b></div><div class="src">Source: <b>Walmart sales badge</b> · <b>+802 reviews</b> in 78 days</div></div>
+      <div class="bx none"><small><em style="color:#94A3C4">○</em> MARGENOS · BRAND-NEW LISTING</small><div class="row"><span>Est. sales</span><b>Not enough data</b></div></div>
     </div>
   </div>
 </section>
+
 
 <section class="hv2" id="how-it-works">
   <div class="wrap">
