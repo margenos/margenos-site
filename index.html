@@ -473,7 +473,7 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 .mg-max{margin-top:14px;display:flex;gap:10px}
 .mg-max div{flex:1;border-radius:12px;padding:10px 12px;background:#0A1222;border:1px dashed rgba(57,255,20,.3);font-size:11.5px;color:var(--muted,#94A3C4)}
 .mg-max b{display:block;color:var(--ink,#F2F6FF);font-size:16px}
-.mg-chart{position:relative;height:250px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#0A1222;padding:12px}
+.mg-chart{position:relative;height:262px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#0A1222;padding:12px}
 .mg-chart svg{width:100%;height:100%;overflow:visible}
 .mg-leg{display:flex;gap:16px;font-size:11.5px;color:var(--muted,#94A3C4);margin:12px 0 10px}
 .mg-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -578,16 +578,37 @@ body.has-offerbar .mgh-box{bottom:136px!important}
 
         <div class="mg-pane" data-p="1">
           <div class="mg-chart">
-            <svg viewBox="0 0 500 220" preserveAspectRatio="none">
-              <g stroke="rgba(255,255,255,.06)"><path d="M0 55H500M0 110H500M0 165H500"/></g>
-              <g id="mgBars" fill="rgba(167,139,250,.55)"></g>
-              <path id="mgLine" fill="none" stroke="#39FF14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-              <circle id="mgDot" r="5" fill="#39FF14" opacity="0"/>
-              <g font-size="11" fill="#5C6B8C" font-family="Inter,sans-serif" id="mgMonths"></g>
+            <svg viewBox="0 0 494 222" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Buy Box price and total reviews, Sep 19 to Dec 5">
+              <defs>
+                <linearGradient id="mgPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39FF14" stop-opacity=".32"/><stop offset="1" stop-color="#39FF14" stop-opacity="0"/></linearGradient>
+                <linearGradient id="mgRg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
+                <clipPath id="mgClip"><rect id="mgClipR" x="0" y="0" width="40" height="222"/></clipPath>
+              </defs>
+              <g font-family="Inter,sans-serif" font-size="10.5" fill="#5C6B8C">
+                <text x="0" y="12" fill="#C9D3EA" font-weight="800" font-size="11.5">Buy Box price</text>
+                <g stroke="rgba(255,255,255,.07)"><path d="M40 30.0H478"/><path d="M40 70.0H478"/><path d="M40 110.0H478"/></g>
+                <text x="34" y="33.5" text-anchor="end">$30</text><text x="34" y="73.5" text-anchor="end">$20</text><text x="34" y="113.5" text-anchor="end">$10</text>
+                <text x="0" y="142" fill="#C9D3EA" font-weight="800" font-size="11.5">Reviews</text>
+                <g stroke="rgba(255,255,255,.07)"><path d="M40 152.0H478"/><path d="M40 177.6H478"/></g>
+                <text x="34" y="155.5" text-anchor="end">3k</text><text x="34" y="181.1" text-anchor="end">2.5k</text>
+                <text x="40.0" y="216" text-anchor="start">Sep 19</text><text x="187.9" y="216" text-anchor="middle">Oct 15</text><text x="335.8" y="216" text-anchor="middle">Nov 10</text><text x="478.0" y="216" text-anchor="end">Today</text>
+              </g>
+              <g clip-path="url(#mgClip)">
+                <path d="M40.0 62.4 L45.7 62.4 L45.7 62.4 L51.4 62.4 L51.4 62.4 L57.1 62.4 L57.1 62.0 L62.8 62.0 L62.8 62.0 L68.4 62.0 L68.4 58.1 L74.1 58.1 L74.1 62.0 L79.8 62.0 L79.8 62.0 L85.5 62.0 L85.5 62.0 L91.2 62.0 L91.2 62.0 L96.9 62.0 L96.9 70.0 L102.6 70.0 L102.6 70.0 L108.3 70.0 L108.3 70.0 L113.9 70.0 L113.9 70.0 L119.6 70.0 L119.6 70.0 L125.3 70.0 L125.3 62.0 L131.0 62.0 L131.0 58.1 L136.7 58.1 L136.7 62.0 L142.4 62.0 L142.4 78.0 L148.1 78.0 L148.1 78.0 L153.8 78.0 L153.8 70.4 L159.5 70.4 L159.5 58.0 L165.1 58.0 L165.1 58.0 L170.8 58.0 L170.8 58.0 L176.5 58.0 L176.5 80.4 L182.2 80.4 L182.2 30.0 L187.9 30.0 L187.9 70.0 L193.6 70.0 L193.6 74.0 L199.3 74.0 L199.3 34.2 L205.0 34.2 L205.0 60.0 L210.6 60.0 L210.6 54.0 L216.3 54.0 L216.3 66.0 L222.0 66.0 L222.0 84.1 L227.7 84.1 L227.7 52.4 L233.4 52.4 L233.4 58.1 L239.1 58.1 L239.1 93.8 L244.8 93.8 L244.8 94.0 L250.5 94.0 L250.5 94.0 L256.2 94.0 L256.2 94.0 L261.8 94.0 L261.8 94.0 L267.5 94.0 L267.5 94.0 L290.3 94.0 L290.3 94.0 L296.0 94.0 L296.0 94.0 L301.7 94.0 L301.7 56.0 L307.4 56.0 L307.4 58.0 L313.0 58.0 L313.0 58.0 L318.7 58.0 L318.7 92.2 L324.4 92.2 L324.4 57.0 L330.1 57.0 L330.1 57.0 L335.8 57.0 L335.8 90.2 L341.5 90.2 L341.5 76.0 L347.2 76.0 L347.2 92.2 L352.9 92.2 L352.9 92.2 L358.5 92.2 L358.5 92.2 L364.2 92.2 L364.2 86.8 L369.9 86.8 L369.9 92.2 L375.6 92.2 L375.6 92.2 L381.3 92.2 L381.3 92.2 L387.0 92.2 L387.0 92.2 L392.7 92.2 L392.7 56.0 L398.4 56.0 L398.4 56.0 L404.1 56.0 L404.1 56.0 L409.7 56.0 L409.7 56.0 L415.4 56.0 L415.4 70.0 L421.1 70.0 L421.1 56.4 L426.8 56.4 L426.8 62.0 L432.5 62.0 L432.5 62.0 L438.2 62.0 L438.2 62.0 L443.9 62.0 L443.9 62.8 L449.6 62.8 L449.6 60.0 L455.2 60.0 L455.2 62.0 L460.9 62.0 L460.9 92.2 L466.6 92.2 L466.6 92.2 L472.3 92.2 L472.3 58.0 L478.0 58.0 L478.0 108.1 L478 118 L40 118 Z" fill="url(#mgPg)"/>
+                <path d="M40.0 62.4 L45.7 62.4 L45.7 62.4 L51.4 62.4 L51.4 62.4 L57.1 62.4 L57.1 62.0 L62.8 62.0 L62.8 62.0 L68.4 62.0 L68.4 58.1 L74.1 58.1 L74.1 62.0 L79.8 62.0 L79.8 62.0 L85.5 62.0 L85.5 62.0 L91.2 62.0 L91.2 62.0 L96.9 62.0 L96.9 70.0 L102.6 70.0 L102.6 70.0 L108.3 70.0 L108.3 70.0 L113.9 70.0 L113.9 70.0 L119.6 70.0 L119.6 70.0 L125.3 70.0 L125.3 62.0 L131.0 62.0 L131.0 58.1 L136.7 58.1 L136.7 62.0 L142.4 62.0 L142.4 78.0 L148.1 78.0 L148.1 78.0 L153.8 78.0 L153.8 70.4 L159.5 70.4 L159.5 58.0 L165.1 58.0 L165.1 58.0 L170.8 58.0 L170.8 58.0 L176.5 58.0 L176.5 80.4 L182.2 80.4 L182.2 30.0 L187.9 30.0 L187.9 70.0 L193.6 70.0 L193.6 74.0 L199.3 74.0 L199.3 34.2 L205.0 34.2 L205.0 60.0 L210.6 60.0 L210.6 54.0 L216.3 54.0 L216.3 66.0 L222.0 66.0 L222.0 84.1 L227.7 84.1 L227.7 52.4 L233.4 52.4 L233.4 58.1 L239.1 58.1 L239.1 93.8 L244.8 93.8 L244.8 94.0 L250.5 94.0 L250.5 94.0 L256.2 94.0 L256.2 94.0 L261.8 94.0 L261.8 94.0 L267.5 94.0 L267.5 94.0 L290.3 94.0 L290.3 94.0 L296.0 94.0 L296.0 94.0 L301.7 94.0 L301.7 56.0 L307.4 56.0 L307.4 58.0 L313.0 58.0 L313.0 58.0 L318.7 58.0 L318.7 92.2 L324.4 92.2 L324.4 57.0 L330.1 57.0 L330.1 57.0 L335.8 57.0 L335.8 90.2 L341.5 90.2 L341.5 76.0 L347.2 76.0 L347.2 92.2 L352.9 92.2 L352.9 92.2 L358.5 92.2 L358.5 92.2 L364.2 92.2 L364.2 86.8 L369.9 86.8 L369.9 92.2 L375.6 92.2 L375.6 92.2 L381.3 92.2 L381.3 92.2 L387.0 92.2 L387.0 92.2 L392.7 92.2 L392.7 56.0 L398.4 56.0 L398.4 56.0 L404.1 56.0 L404.1 56.0 L409.7 56.0 L409.7 56.0 L415.4 56.0 L415.4 70.0 L421.1 70.0 L421.1 56.4 L426.8 56.4 L426.8 62.0 L432.5 62.0 L432.5 62.0 L438.2 62.0 L438.2 62.0 L443.9 62.0 L443.9 62.8 L449.6 62.8 L449.6 60.0 L455.2 60.0 L455.2 62.0 L460.9 62.0 L460.9 92.2 L466.6 92.2 L466.6 92.2 L472.3 92.2 L472.3 58.0 L478.0 58.0 L478.0 108.1" fill="none" stroke="#39FF14" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M40.0 195.3 L45.7 194.9 L51.4 194.5 L57.1 193.6 L62.8 193.3 L68.4 193.3 L74.1 192.5 L79.8 193.1 L85.5 191.7 L91.2 192.1 L96.9 191.2 L102.6 190.6 L108.3 190.3 L113.9 190.3 L119.6 189.7 L125.3 189.3 L131.0 188.7 L136.7 188.2 L142.4 187.9 L148.1 187.1 L153.8 187.6 L159.5 187.6 L165.1 186.4 L170.8 186.4 L176.5 185.1 L182.2 183.7 L187.9 184.2 L193.6 183.7 L199.3 183.7 L205.0 181.5 L210.6 181.1 L216.3 181.1 L222.0 180.1 L227.7 179.7 L233.4 179.2 L239.1 179.5 L244.8 179.5 L250.5 179.5 L256.2 179.5 L261.8 176.4 L267.5 176.4 L290.3 175.4 L296.0 172.9 L301.7 172.3 L307.4 172.3 L313.0 171.5 L318.7 171.5 L324.4 170.0 L330.1 169.4 L335.8 168.4 L341.5 168.4 L347.2 167.2 L352.9 165.7 L358.5 165.7 L364.2 165.7 L369.9 163.7 L375.6 163.7 L381.3 162.6 L387.0 162.1 L392.7 161.2 L398.4 161.2 L404.1 161.2 L409.7 161.2 L415.4 161.2 L421.1 158.2 L426.8 158.2 L432.5 158.2 L438.2 156.9 L443.9 156.3 L449.6 156.3 L455.2 155.2 L460.9 155.2 L466.6 155.2 L472.3 154.3 L478.0 154.3 L478 198 L40 198 Z" fill="url(#mgRg)"/>
+                <path d="M40.0 195.3 L45.7 194.9 L51.4 194.5 L57.1 193.6 L62.8 193.3 L68.4 193.3 L74.1 192.5 L79.8 193.1 L85.5 191.7 L91.2 192.1 L96.9 191.2 L102.6 190.6 L108.3 190.3 L113.9 190.3 L119.6 189.7 L125.3 189.3 L131.0 188.7 L136.7 188.2 L142.4 187.9 L148.1 187.1 L153.8 187.6 L159.5 187.6 L165.1 186.4 L170.8 186.4 L176.5 185.1 L182.2 183.7 L187.9 184.2 L193.6 183.7 L199.3 183.7 L205.0 181.5 L210.6 181.1 L216.3 181.1 L222.0 180.1 L227.7 179.7 L233.4 179.2 L239.1 179.5 L244.8 179.5 L250.5 179.5 L256.2 179.5 L261.8 176.4 L267.5 176.4 L290.3 175.4 L296.0 172.9 L301.7 172.3 L307.4 172.3 L313.0 171.5 L318.7 171.5 L324.4 170.0 L330.1 169.4 L335.8 168.4 L341.5 168.4 L347.2 167.2 L352.9 165.7 L358.5 165.7 L364.2 165.7 L369.9 163.7 L375.6 163.7 L381.3 162.6 L387.0 162.1 L392.7 161.2 L398.4 161.2 L404.1 161.2 L409.7 161.2 L415.4 161.2 L421.1 158.2 L426.8 158.2 L432.5 158.2 L438.2 156.9 L443.9 156.3 L449.6 156.3 L455.2 155.2 L460.9 155.2 L466.6 155.2 L472.3 154.3 L478.0 154.3" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round"/>
+              </g>
+              <g id="mgEnd" opacity="0" font-family="Inter,sans-serif" font-weight="800" font-size="10.5">
+                <circle cx="478.0" cy="108.1" r="4.5" fill="#39FF14" stroke="#0A1222" stroke-width="2"/>
+                <rect x="426.0" y="99.1" width="44" height="18" rx="6" fill="#39FF14"/><text x="448.0" y="111.69999999999999" text-anchor="middle" fill="#06210A">$10.48</text>
+                <circle cx="478.0" cy="154.3" r="4.5" fill="#A78BFA" stroke="#0A1222" stroke-width="2"/>
+                <rect x="426.0" y="130.3" width="44" height="18" rx="6" fill="#A78BFA"/><text x="448.0" y="142.9" text-anchor="middle" fill="#160B33">2,955</text>
+              </g>
             </svg>
           </div>
-          <div class="mg-leg"><span><i style="background:#39FF14"></i>Buy Box price</span><span><i style="background:#A78BFA"></i>New reviews</span><span style="margin-left:auto">Sep 19 – Dec 5</span></div>
-          <div class="mg-src"><b>+802 reviews</b> since Sep 19 · Walmart showed <b>“2K+ bought since yesterday”</b> on Sep 20. Price range: <b>$10.48 – $29.99</b>.</div>
+          <div class="mg-leg"><span><i style="background:#39FF14"></i>Buy Box price · daily</span><span><i style="background:#A78BFA"></i>Total reviews</span><span style="margin-left:auto">Sep 19 – Dec 5 · 78 days</span></div>
+          <div class="mg-src"><b>+802 reviews</b> in 78 days · Walmart showed <b>“2K+ bought since yesterday”</b> on Sep 20. Price range: <b>$10.48 – $29.99</b>.</div>
         </div>
 
         <div class="mg-pane" data-p="2">
@@ -631,13 +652,7 @@ body.has-offerbar .mgh-box{bottom:136px!important}
   var wf=[].slice.call(film.querySelectorAll('.mg-wr .bar i')),rows=[].slice.call(film.querySelectorAll('.mg-row')),als=[].slice.call(film.querySelectorAll('.mg-al'));
   // chart data
   var price=[22.09, 20.99, 20.42, 22.71, 21.71, 17.24, 14.0, 21.74, 15.29, 18.97, 22.1, 18.4],sold=[54, 44, 62, 67, 70, 11, 130, 68, 113, 48, 96, 39];
-  var M=['9/19','9/26','10/2','10/9','10/15','10/22','10/28','11/4','11/10','11/17','11/23','11/30'],W=500,H=200,bw=W/12;
-  var bars=$('mgBars'),months=$('mgMonths'),NS='http://www.w3.org/2000/svg',pts=[];
-  for(var i=0;i<12;i++){var r=document.createElementNS(NS,'rect');r.setAttribute('x',i*bw+8);r.setAttribute('width',bw-16);r.setAttribute('rx',3);r.setAttribute('y',H);r.setAttribute('height',0);bars.appendChild(r);
-    var t=document.createElementNS(NS,'text');t.setAttribute('x',i*bw+bw/2);t.setAttribute('y',H+16);t.setAttribute('text-anchor','middle');t.textContent=M[i];months.appendChild(t);
-    pts.push([i*bw+bw/2,24+(31-price[i])/(31-13)*150])}
-  $('mgLine').setAttribute('d','M'+pts.map(function(p){return p[0]+' '+p[1]}).join(' L'));
-  var rects=[].slice.call(bars.children);
+  var CX0=40,CX1=486;
   var mobile=false;
   function render(p){
     mobile=innerWidth<=900;
@@ -662,9 +677,7 @@ body.has-offerbar .mgh-box{bottom:136px!important}
     var pf=ease(seg(p,.28,.38));wf.forEach(function(b,i){b.style.transform='scaleX('+c(pf*1.6-i*.12)+')'});
     $('mgK1').textContent='$'+(1.15*pf).toFixed(2);$('mgK2').textContent=Math.round(23*pf)+'%';$('mgK3').textContent='$'+(6.15*pf).toFixed(2);var gb=$('mgGoogle');if(gb)gb.classList.toggle('on',p>.6&&p<.8);
     // chart
-    var ch=ease(seg(p,.44,.56));$('mgLine').style.strokeDashoffset=1-ch;
-    rects.forEach(function(r,i){var k=c(ch*1.5-i*.04),h=sold[i]/130*120*k;r.setAttribute('y',H-h);r.setAttribute('height',h)});
-    var li=Math.min(11,Math.floor(ch*11.99));$('mgDot').setAttribute('cx',pts[li][0]);$('mgDot').setAttribute('cy',pts[li][1]);$('mgDot').setAttribute('opacity',ch>0?1:0);
+    var ch=ease(seg(p,.44,.56));$('mgClipR').setAttribute('width',CX0+(CX1-CX0)*ch+6);$('mgEnd').setAttribute('opacity',ch>.97?1:0);
     // sellers
     rows.forEach(function(r,i){r.classList.toggle('on',p>.61+i*.025)});
     
@@ -776,7 +789,7 @@ body.has-offerbar .mgh-box{bottom:136px!important}
         </div>
         <div class="note">Every plan starts with a 14-day free trial. Cancel anytime.</div>
       </div>
-      <div class="pn reveal"><div class="tp">MARGENOS PANEL <em>REAL SCREENSHOT</em></div><div class="vw" id="sxView"><img class="sx-i on" src="/assets/ext-qi.webp?v=3" width="495" height="706" loading="lazy" alt="Margenos Quick info section on a real Walmart listing"><img class="sx-i" src="/assets/ext-calc.webp?v=3" width="495" height="1150" loading="lazy" alt="Margenos Profit calculator section on a real Walmart listing"><img class="sx-i" src="/assets/ext-offers.webp?v=3" width="495" height="950" loading="lazy" alt="Margenos Offers section on a real Walmart listing"><img class="sx-i" src="/assets/ext-charts.webp?v=3" width="495" height="975" loading="lazy" alt="Margenos Charts section on a real Walmart listing"><img class="sx-i" src="/assets/ext-bb.webp?v=3" width="495" height="676" loading="lazy" alt="Margenos Buy Box, badges & shortcuts section on a real Walmart listing"></div></div>
+      <div class="pn reveal"><div class="tp">MARGENOS PANEL <em>REAL SCREENSHOT</em></div><div class="vw" id="sxView"><img class="sx-i on" src="/assets/ext-qi.webp?v=4" width="708" height="1036" loading="lazy" alt="Margenos Quick info section on a real Walmart listing"><img class="sx-i" src="/assets/ext-calc.webp?v=4" width="708" height="1789" loading="lazy" alt="Margenos Profit calculator section on a real Walmart listing"><img class="sx-i" src="/assets/ext-offers.webp?v=4" width="708" height="1392" loading="lazy" alt="Margenos Offers section on a real Walmart listing"><img class="sx-i" src="/assets/ext-charts.webp?v=4" width="708" height="1394" loading="lazy" alt="Margenos Charts section on a real Walmart listing"><img class="sx-i" src="/assets/ext-bb.webp?v=4" width="708" height="979" loading="lazy" alt="Margenos Buy Box, badges & shortcuts section on a real Walmart listing"></div></div>
     </div>
   </div>
   <script>
