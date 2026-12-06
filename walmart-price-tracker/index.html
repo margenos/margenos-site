@@ -165,16 +165,16 @@ article.lg ~ section > .wrap{max-width:824px}.lg .related{display:flex;flex-wrap
 @media(max-width:620px){.lg .apps{grid-template-columns:1fr}.lg .app.me{grid-template-columns:1fr 110px}.lg .pk div{grid-template-columns:1fr}}
 </style><style>.lg .in figure.sm img{max-width:340px}.lg .in .rq p{margin:0;font-size:15px;line-height:1.45}.lg .rq.one{grid-template-columns:1fr}</style>
 <p>To do a quick <b>Walmart price check</b>, scan the barcode in the Walmart app or search the item on Walmart.com. That gives you today’s price. What Walmart won’t show you is price history: there’s no chart of what the item sold for last month.</p>
-<div class="kt"><div><b>0</b><span>price history charts on Walmart.com</span></div><div><b>Daily</b><span>price snapshots in Margenos</span></div><div><b>Up to 1 yr</b><span>of price and Buy Box history</span></div></div>
+
 <p>To see where a price has been, you need a <b>Walmart price tracker</b>: an extension, app or website that records the price over time and alerts you when it moves. Shoppers use one to time a purchase. Resellers use one to make sure the price will still be there when their inventory arrives.</p>
 <!--wowph--><style>
-.wph{margin:6px 0 34px;padding:22px 22px 18px;border-radius:22px;background:radial-gradient(90% 120% at 100% 0%,rgba(143,179,255,.16),transparent 55%),radial-gradient(70% 90% at 0% 100%,rgba(57,255,20,.13),transparent 60%),#0A1224;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.wph{margin:6px 0 34px;padding:22px 22px 18px;border-radius:22px;background:#0A1224;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .wph .k{font-size:12px;letter-spacing:1.3px;font-weight:900;color:#39FF14;text-transform:uppercase}
 .wph h3{margin:6px 0 14px!important;font-size:24px!important;color:#fff}
 .wph .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.wph .tabs::-webkit-scrollbar{display:none}
 .wph .tabs button{flex:none;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#C9D3E6;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
 .wph .tabs button.on{background:#39FF14;border-color:#39FF14;color:#06210A}.wph .tabs button:hover:not(.on){border-color:rgba(57,255,20,.5)}
-.wph .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.wph .line{margin:14px 0 4px!important;font-size:16px!important;color:#9AA6C0!important}.wph .line b{color:#fff}.wph .line b.g{color:#39FF14}.wph .line b.r{color:#FF6B6B}.wph .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
 .wph .stats div{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .wph .stats em{display:block;font-style:normal;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7D8BA8;font-weight:800}
 .wph .stats b{display:block;font-size:22px;color:#fff;margin-top:4px;letter-spacing:-.4px}.wph .stats b.g{color:#39FF14}.wph .stats b.r{color:#FF6B6B}
@@ -186,14 +186,14 @@ article.lg ~ section > .wrap{max-width:824px}.lg .related{display:flex;flex-wrap
 .wph .ft span{font-size:13px;color:#7D8BA8}.wph .ft a{background:#39FF14;color:#06210A!important;font-weight:900;font-size:14px;padding:10px 14px;border-radius:11px;text-decoration:none}
 .wph .draw{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:wphd 1.1s ease forwards}@keyframes wphd{to{stroke-dashoffset:0}}
 .wph .area{opacity:0;animation:wpha .8s .5s ease forwards}@keyframes wpha{to{opacity:1}}
-@media(max-width:620px){.wph{padding:18px 14px 14px}.wph h3{font-size:20px!important}.wph .stats{grid-template-columns:repeat(2,1fr)}.wph .stats b{font-size:19px}}
+@media(max-width:620px){.wph{padding:18px 14px 14px}.wph h3{font-size:20px!important}.wph .line{margin:14px 0 4px!important;font-size:16px!important;color:#9AA6C0!important}.wph .line b{color:#fff}.wph .line b.g{color:#39FF14}.wph .line b.r{color:#FF6B6B}.wph .stats{grid-template-columns:repeat(2,1fr)}.wph .stats b{font-size:19px}}
 </style>
-<div class="wph" id="wph"><span class="k">Real data from Margenos · Sep 19 – Dec 5, 2026</span><h3>Try it: see how Walmart prices really move</h3>
+<div class="wph" id="wph"><span class="k">Real Margenos data · Sep 19 – Dec 5, 2026</span><h3>Try it: see how Walmart prices really move</h3>
 <div class="tabs" role="tablist"></div>
-<div class="stats"><div><em>Today</em><b data-s="now">–</b></div><div><em>Lowest</em><b class="g" data-s="lo">–</b></div><div><em>Highest</em><b class="r" data-s="hi">–</b></div><div><em>Price changes</em><b data-s="ch">–</b></div></div>
+<p class="line">Today <b data-s="now">–</b> · Low <b class="g" data-s="lo">–</b> · High <b class="r" data-s="hi">–</b> · <span data-s="ch">–</span> price changes</p>
 <div class="cw"><svg viewBox="0 0 700 260" role="img" aria-label="Buy Box price history chart"></svg><div class="tip"></div></div>
 <p class="ins"></p>
-<div class="ft"><span>Daily Buy Box price snapshots from the Margenos database. Hover or tap the chart.</span><a href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener" data-cta="install">See this for any Walmart item – 14-day free trial</a></div></div>
+<div class="ft"><span>Daily Buy Box prices. Hover or tap the chart.</span><a href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener" data-cta="install">See this for any Walmart item – 14-day free trial</a></div></div>
 <script>(function(){var D={"ruffles":["🥔","Ruffles Variety Pack, 18 ct","0:21.91,1:21.90,3:21.99,5:22.97,6:21.99,10:19.99,15:21.99,16:22.97,17:21.99,18:17.99,20:19.90,21:22.99,24:17.41,25:29.99,26:20.01,27:19.01,28:28.96,29:22.51,30:24.00,31:20.99,32:16.48,33:24.40,34:22.97,35:14.05,36:14.00,46:23.50,47:23.00,49:14.45,50:23.25,52:14.96,53:18.50,54:14.45,57:15.79,58:14.45,62:23.49,66:20.00,67:23.40,68:22.00,71:21.80,72:22.49,73:22.00,74:14.45,76:23.00,77:10.48"],"instantpot":["🍲","Instant Pot Dual Action Chef","1:149.99,16:109.99,23:129.99,50:139.99,54:149.99,57:139.99,64:149.99,65:99.99,77:99.99"],"charmin":["🧻","Charmin Ultra Soft, 12 Mega XXL","24:38.50,27:38.20,28:38.50,29:38.00,31:23.83,36:37.87,44:26.48,45:37.87,46:26.48,77:26.48"],"lifesavers":["🍬","Life Savers 5 Flavors Gummies","0:4.88,12:12.90,14:4.88,27:12.87,28:4.88,33:9.99,39:12.90,41:14.99,66:14.90,71:14.75,72:12.87,76:12.86,77:12.86"],"dove":["🧼","Dove Pink Beauty Bar Soap","0:8.97,4:20.21,9:20.30,12:20.21,16:20.17,17:8.97,19:20.17,20:8.97,21:20.17,22:8.97,23:20.17,24:8.97,25:20.19,26:8.97,27:20.17,28:20.40,29:20.16,30:20.15,31:21.09,32:20.15,33:20.16,34:20.29,35:20.61,36:20.57,37:20.30,38:20.73,39:20.84,40:20.73,41:20.30,58:21.96,62:21.33,63:21.27,64:21.96,65:21.33,76:17.16,77:17.16"],"tv":["📺","onn 50-inch 4K Smart TV","0:178.00,16:158.00,23:178.00,70:156.00,73:178.00,77:178.00"]},root=document.getElementById("wph");if(!root)return;
 var tabs=root.querySelector(".tabs"),svg=root.querySelector("svg"),tip=root.querySelector(".tip"),ins=root.querySelector(".ins"),W=700,H=260,PL=46,PR=10,PT=14,PB=26,N=78;
 var M=["Sep","Oct","Nov","Dec"];function dt(d){var t=new Date(2026,8,19+d);return M[t.getMonth()-8]+" "+t.getDate();}
