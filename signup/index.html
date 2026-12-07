@@ -309,6 +309,14 @@ fbq('track', 'PageView');
       <li><b>Try it</b> on a real listing: <a href="https://www.walmart.com/ip/LEGO-Classic-Medium-Creative-Brick-Box/41004055" target="_blank" rel="noopener">open this Walmart product</a> in Chrome and the Margenos panel opens beside it. After that, open any product you're sourcing. Margenos works on product pages, not search results.</li>
     </ol>
   </div>
+  <div class="card" id="pwCard" style="margin-top:14px;display:none">
+  <p style="margin:0 0 6px;font-weight:800;font-size:16px">One more step for the Chrome extension</p>
+  <p style="margin:0 0 12px;font-size:15px">You signed up with <span id="pwProv">Google</span>. The Chrome extension signs in with your email and a password, so create one now. The phone apps keep working with <span class="pwProv2">Google</span>.</p>
+  <label for="pwNew" style="display:block;font-size:13px;margin:0 0 6px;opacity:.75">Password for <b id="pwEmail"></b></label>
+  <input id="pwNew" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" style="width:100%">
+  <button id="pwSave" type="button" style="margin-top:12px;width:100%">Save password</button>
+  <div id="pwMsg" role="alert" style="margin-top:10px;font-size:14px;font-weight:600"></div>
+</div>
 </section>
 
 <section id="linkErrView" class="hidden">
@@ -536,7 +544,7 @@ fbq('track', 'PageView');
   renderPlan();
 
   function pfail(text) { var m = $('pmsg'); m.className = 'msg err'; m.textContent = text; }
-  $('skipTrial').addEventListener('click', function (e) { e.preventDefault(); show('readyView'); });
+  $('skipTrial').addEventListener('click', function (e) { e.preventDefault(); show('readyView'); if (window.__mgPw) window.__mgPw(TOKEN); });
   $('pf').addEventListener('submit', function (e) {
     e.preventDefault();
     $('pmsg').className = 'msg';
@@ -583,5 +591,36 @@ fbq('track', 'PageView');
     if(window.fbq){try{fbq('track','Lead',{content_name:name});}catch(_){}}
   });
 })();
+</script>
+<script>
+window.__mgPw=function(tok0){
+  var SUPA='https://cbxitqfoigfrtaqppsps.supabase.co', ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNieGl0cWZvaWdmcnRhcXBwc3BzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2MTU0OTUsImV4cCI6MjEwNTE5MTQ5NX0.Tlo2nnxxXxCHRlRT0aGGlwtGWukab4wk3yWNKYFdIv4", tok=tok0;
+  if(!tok) return;
+  var card=document.getElementById('pwCard'); if(!card) return;
+  var H={'apikey':ANON,'Authorization':'Bearer '+tok};
+  fetch(SUPA+'/auth/v1/user',{headers:H}).then(function(r){return r.ok?r.json():null}).then(function(u){
+    if(!u||!u.email) return;
+    var prov=(u.app_metadata&&u.app_metadata.providers)||[];
+    if(prov.indexOf('email')>=0) return;
+    var label=prov.indexOf('apple')>=0?'Apple':'Google';
+    document.getElementById('pwProv').textContent=label;
+    document.querySelectorAll('.pwProv2').forEach(function(e){e.textContent=label});
+    document.getElementById('pwEmail').textContent=u.email;
+    document.querySelectorAll('.howlogin').forEach(function(e){e.textContent='with '+u.email+' and the password you create above (or '+label+' in the phone apps)'});
+    var st=document.getElementById('loginStep'); if(st) st.innerHTML='<b>Open Margenos and log in</b> with '+u.email+' and the password you create above. In Chrome, pin it from the puzzle-piece menu.';
+    card.style.display='block';
+    var say=function(t,ok){var m=document.getElementById('pwMsg');m.textContent=t;m.style.color=ok?"#1F9D0B":"#E5384B"};
+    document.getElementById('pwSave').addEventListener('click',function(){
+      var pw=document.getElementById('pwNew').value, b=this;
+      if(pw.length<8) return say('Use at least 8 characters.');
+      b.disabled=true; say('Saving…',true);
+      fetch(SUPA+'/auth/v1/user',{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({password:pw,data:{has_password:true}})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+        .then(function(x){ if(x.ok){ say('Password saved. Sign in to the Chrome extension with '+u.email+' and this password.',true); document.getElementById('pwNew').disabled=true; return; }
+          b.disabled=false; say((x.j&&(x.j.msg||x.j.message))||'Could not save it. In the extension, type your email and click "Forgot password?" instead.'); })
+        .catch(function(){ b.disabled=false; say('Could not reach Margenos. Try again.'); });
+    });
+  }).catch(function(){});
+};
 </script>
 </body></html>
