@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier List Checker · Margenos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: #050A18; color: #E6EDFA;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 40px 16px 80px; }
+  .brand { display: inline-flex; align-items: center; gap: 2px; color: #F2F6FF; font-weight: 800; letter-spacing: 1px; text-decoration: none; margin-bottom: 28px; }
+  .brand svg { width: 22px; height: 26px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; color: #F2F6FF; letter-spacing: -0.5px; }
+  .sub { color: #94A3C4; margin: 0 0 26px; }
+  .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 22px 18px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #C3CEE4; margin: 14px 0 6px; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; min-width: 0; }
+  input[type=text], input[type=email], input[type=password] {
+    width: 100%; padding: 12px 13px; font-size: 16px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.25); color: inherit;
+  }
+  input:focus { outline: 2px solid #39FF14; outline-offset: 1px; }
+  .terms { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #94A3C4; margin-top: 16px; }
+  .terms input { margin-top: 3px; }
+  button {
+    width: 100%; margin-top: 20px; padding: 14px; font-size: 16px; font-weight: 800;
+    border: 0; border-radius: 12px; background: #39FF14; color: #04110A; cursor: pointer;
+  }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .msg { margin-top: 14px; font-size: 14px; border-radius: 10px; padding: 10px 12px; display: none; }
+  .msg.err { display: block; background: rgba(255,80,80,0.12); color: #FFB3B3; border: 1px solid rgba(255,80,80,0.3); }
+  .founder { display:flex; gap:12px; align-items:center; background:#F1FFF0; border:2px solid #39FF14; border-radius:14px; padding:14px 16px; margin:0 0 20px; font-size:15px; line-height:1.45; color:#0B1B33; }
+  .founder .fbadge { flex:0 0 auto; background:#0B1B33; color:#39FF14; font-weight:800; font-size:11px; letter-spacing:.8px; padding:6px 9px; border-radius:8px; }
+  .founder code { background:#0B1B33; color:#39FF14; padding:2px 7px; border-radius:6px; font-weight:800; font-size:15px; letter-spacing:.5px; }
+  @media (max-width:600px){ .founder { flex-direction:column; align-items:flex-start; } }
+  .fine { font-size: 13px; color: #5C6B8C; margin-top: 18px; text-align: center; }
+  a { color: #4DA6FF; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 18px 0 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 16px 40px; color: #C3CEE4; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(57,255,20,0.14); color: #39FF14; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .steps b { color: #F2F6FF; }
+  .btn2 { display: block; text-align: center; margin-top: 8px; padding: 13px; border-radius: 12px; background: #39FF14; color: #04110A; font-weight: 800; text-decoration: none; }
+  .hidden { display: none; }
+  .wrap.wide { max-width: 1040px; }
+  .pgrid { display: grid; gap: 14px; }
+  @media (min-width: 860px) { .pgrid { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+  .pcard { display: block; position: relative; margin: 0; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); cursor: pointer; font-size: 14px; font-weight: 400; color: #C3CEE4; }
+  .pcard input { position: absolute; opacity: 0; pointer-events: none; }
+  .pcard:has(input:checked) { border: 2px solid #39FF14; padding: 19px 17px; background: rgba(57,255,20,0.05); }
+  .pcard:has(input:focus-visible) { outline: 2px solid #39FF14; outline-offset: 2px; }
+  .phead { display: flex; align-items: center; gap: 8px; }
+  .pn { font-size: 20px; font-weight: 800; color: #F2F6FF; }
+  .tag { font-size: 11px; font-weight: 800; color: #04110A; background: #39FF14; border-radius: 999px; padding: 2px 8px; }
+  .pfor { color: #94A3C4; margin-top: 2px; }
+  .pprice { margin-top: 10px; color: #94A3C4; }
+  .pprice b { font-size: 30px; color: #F2F6FF; letter-spacing: -0.5px; }
+  .pwhy { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(57,255,20,0.07); border: 1px solid rgba(57,255,20,0.2); }
+  .pwhy b { color: #F2F6FF; }
+  .pfeat { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 7px; }
+  .pfeat li { position: relative; padding-left: 22px; line-height: 1.45; }
+  .pfeat li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 11px; height: 6px; border-left: 2px solid #39FF14; border-bottom: 2px solid #39FF14; transform: rotate(-45deg); }
+  .pfeat li.hi { color: #F2F6FF; font-weight: 700; }
+  .ppick { margin-top: 16px; text-align: center; padding: 10px; border-radius: 10px; font-weight: 800; border: 1px solid rgba(255,255,255,0.18); color: #F2F6FF; }
+  .ppick .on { display: none; }
+  .pcard:has(input:checked) .ppick { background: #39FF14; color: #04110A; border-color: #39FF14; }
+  .pcard:has(input:checked) .ppick .on { display: inline; }
+  .pcard:has(input:checked) .ppick .off { display: none; }
+  .pbar { margin: 16px auto 0; max-width: 480px; }
+  .pbar .today { margin-top: 0; padding-top: 0; border-top: 0; }
+  .today { display: flex; justify-content: space-between; font-size: 14px; color: #C3CEE4; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.09); }
+  .today b { color: #39FF14; }
+  .skip { display: block; text-align: center; margin-top: 14px; font-size: 14px; color: #94A3C4; }
+  .foot { margin-top: 40px; font-size: 13px; color: #5C6B8C; text-align: center; }
+  @media (prefers-color-scheme: light) {
+    body { background: #FFFFFF; color: #16202E; }
+    h1, .brand, .steps b { color: #0B1220; }
+    .sub, .terms, label, .steps li { color: #384457; }
+    .card { background: #F6F8FC; border-color: rgba(0,0,0,0.08); }
+    input[type=text], input[type=email], input[type=password] { background: #fff; border-color: rgba(0,0,0,0.18); }
+    .steps li::before { color: #0E7C2E; background: rgba(14,124,46,0.1); }
+    .msg.err { color: #9B1C1C; }
+    .today, .skip { color: #384457; }
+    .today { border-top-color: rgba(0,0,0,0.08); }
+    .today b { color: #0E7C2E; }
+    .pcard { background: #fff; border-color: rgba(0,0,0,0.12); color: #384457; }
+    .pcard:has(input:checked) { border-color: #0E7C2E; background: rgba(14,124,46,0.04); }
+    .pn, .pprice b, .pwhy b, .pfeat li.hi { color: #0B1220; }
+    .pfor, .pprice { color: #5A6578; }
+    .pwhy { background: rgba(14,124,46,0.06); border-color: rgba(14,124,46,0.22); }
+    .pfeat li::before { border-color: #0E7C2E; }
+    .ppick { color: #0B1220; border-color: rgba(0,0,0,0.18); }
+    .pcard:has(input:checked) .ppick { background: #0E7C2E; color: #fff; border-color: #0E7C2E; }
+  }
+  .perks { list-style:none; padding:0; margin:0 0 20px; display:grid; gap:9px; }
+  .perks li { position:relative; padding-left:28px; color:#C3CEE4; font-size:15px; line-height:1.4; }
+  .perks li b { color:#F2F6FF; }
+  .perks li::before { content:""; position:absolute; left:3px; top:4px; width:12px; height:7px; border-left:2.5px solid #39FF14; border-bottom:2.5px solid #39FF14; transform:rotate(-45deg); }
+  .trialbox { margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
+  .trialbox div { background:rgba(57,255,20,0.06); border:1px solid rgba(57,255,20,0.18); border-radius:10px; padding:8px 4px; font-size:12px; color:#94A3C4; line-height:1.3; }
+  .trialbox b { display:block; color:#F2F6FF; font-size:15px; }
+  .orline { display:flex; align-items:center; gap:12px; color:#5C6B8C; font-size:13px; margin:26px 0 12px; }
+  .orline::before, .orline::after { content:""; flex:1; height:1px; background:rgba(255,255,255,0.1); }
+  .stores { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .store { display:flex; align-items:center; justify-content:center; gap:10px; padding:11px 10px; border-radius:12px; background:#000; border:1px solid rgba(255,255,255,0.22); color:#fff; text-decoration:none; font-weight:700; font-size:16px; line-height:1.05; }
+  .store:hover { border-color:#39FF14; }
+  .store svg { width:26px; height:26px; flex:0 0 auto; }
+  .store span { display:flex; flex-direction:column; text-align:left; }
+  .store small { font-size:10px; font-weight:500; letter-spacing:.3px; opacity:.85; }
+  .stores.in { margin-top:10px; }
+  .storenote { font-size:12px; color:#5C6B8C; text-align:center; margin:8px 0 0; }
+  @media (prefers-color-scheme: light) {
+    .perks li { color:#384457; } .perks li b, .trialbox b { color:#0B1220; }
+    .perks li::before { border-color:#0E7C2E; }
+    .trialbox div { background:rgba(14,124,46,0.05); border-color:rgba(14,124,46,0.2); color:#5A6578; }
+    .orline::before, .orline::after { background:rgba(0,0,0,0.1); }
+  }
+  .store.soon { grid-column:1 / -1; opacity:.55; cursor:default; padding:9px 10px; font-size:14px; border-style:dashed; }
+  .store.soon:hover { border-color:rgba(255,255,255,0.22); }
+  .store.soon svg { width:20px; height:20px; }
+  .pick { margin:0 0 6px; color:#F2F6FF; font-weight:800; font-size:17px; }
+  .sso { display:grid; gap:10px; }
+  .sso button { margin:0; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; font-size:16px; font-weight:700; border-radius:12px; background:#fff; color:#1F1F1F; border:1px solid rgba(0,0,0,0.12); }
+  .sso button.apple { background:#000; color:#fff; border-color:rgba(255,255,255,0.28); }
+  .sso button svg { width:20px; height:20px; flex:0 0 auto; }
+  .sso + .orline { margin:18px 0 4px; }
+  .gbtn { min-height:44px; display:flex; justify-content:center; }
+  .sso button[hidden] { display:none; }
+  @media (prefers-color-scheme: light) { .sso button { border-color:rgba(0,0,0,0.2); } .sso button.apple { border-color:#000; } }
+</style>
+<style>
+  .wrap.wide2{max-width:1100px}
+  .sc-card{background:#0A1224;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:20px;margin-top:16px;color:#C9D3E6}
+  .sc-card h2{margin:0 0 6px;font-size:18px;color:#F2F6FF}
+  .sc-card p{margin:0 0 10px}
+  textarea{width:100%;min-height:150px;background:#050A18;color:#E6EDFA;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .row label{display:flex;gap:6px;align-items:center;font-size:14px;color:#C9D3E6;margin:0}
+  .row input[type=number]{width:90px}
+  .btnp{background:#39FF14;color:#05210A;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}
+  .btnp[disabled]{opacity:.5;cursor:default}
+  .btng{background:transparent;color:#F2F6FF;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+  .scmsg{margin-top:10px;font-size:14px}.scmsg.err{color:#FF8A95}
+  .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .kp div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+  .kp b{display:block;font-size:22px;color:#fff}.kp span{font-size:12.5px;color:#94A3C4}
+  .tw{overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+  table.sc{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
+  table.sc th{background:#0E1628;color:#94A3C4;font-size:11px;letter-spacing:.8px;text-transform:uppercase;text-align:left;padding:9px 8px;cursor:pointer;white-space:nowrap;position:sticky;top:0}
+  table.sc td{padding:9px 8px;border-top:1px solid rgba(255,255,255,.06);color:#C9D3E6;vertical-align:middle}
+  table.sc td.n{text-align:right;white-space:nowrap}
+  table.sc td.t{max-width:300px}
+  table.sc td.t a{color:#F2F6FF;text-decoration:none;font-weight:600}
+  table.sc img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:6px}
+  .pos{color:#39FF14!important;font-weight:800}.neg{color:#FF4D5E!important;font-weight:800}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;background:rgba(0,113,206,.2);color:#5DB3FF}
+  .muted2{color:#7D8BA8;font-size:12.5px}
+  .hidden{display:none!important}
+  @media(max-width:700px){.kp{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head><body><div class="wrap wide2">
+<a class="brand" href="/" aria-label="Margenos home"><svg viewBox="282 227 460 534" aria-hidden="true"><path d="M335 708V420L512 586L689 280V708" fill="none" stroke="#39FF14" stroke-width="106" stroke-linecap="round" stroke-linejoin="round"/></svg>ARGENOS</a>
+<h1>Supplier list checker</h1>
+<p class="sub">Paste or upload your supplier’s price list. For every UPC, Margenos finds the Walmart listing and shows its price, Walmart’s fees, your profit and ROI, the sales we’ve seen and how many sellers are on it. Up to 200 rows at a time.</p>
+
+<section id="scSign" class="sc-card hidden">
+  <h2>Sign in to your Margenos account</h2>
+  <p>The checker is part of every Margenos plan, including the 14-day free trial.</p>
+  <div id="scG" style="min-height:44px;margin:8px 0"></div>
+  <form id="scLf" novalidate>
+    <label for="scEm">Email</label><input id="scEm" type="email" autocomplete="email">
+    <label for="scPw">Password</label><input id="scPw" type="password" autocomplete="current-password">
+    <button class="btnp" type="submit" style="margin-top:10px">Sign in</button>
+  </form>
+  <div class="scmsg" id="scSignMsg"></div>
+  <p class="muted2" style="margin-top:10px">No account yet? <a href="/signup/" style="color:#39FF14">Start your 14-day free trial</a></p>
+</section>
+
+<section id="scTool" class="sc-card hidden">
+  <h2>1. Your list</h2>
+  <p>One product per line: <b>UPC, your cost</b>, and optionally a name. Copy the columns straight from Excel or Google Sheets, or upload a .csv file. We find the UPC and cost columns ourselves.</p>
+  <textarea id="scIn" placeholder="UPC, Cost, Name&#10;009800800193, 12.40, Ferrero Rocher 48ct&#10;025500203234, 9.85, Folgers Classic Roast 43.5oz"></textarea>
+  <div class="row">
+    <label class="btng" style="cursor:pointer">Upload .csv<input id="scFile" type="file" accept=".csv,.txt,text/csv" hidden></label>
+    <label><input type="checkbox" id="scWfs" checked> Use WFS (Walmart ships)</label>
+    <label>Prep per unit $<input type="number" id="scPrep" value="0" min="0" step="0.05"></label>
+    <span class="muted2" id="scCount"></span>
+  </div>
+  <div class="row"><button class="btnp" id="scGo">Check my list</button><span class="muted2" id="scWho"></span></div>
+  <div class="scmsg" id="scMsg"></div>
+</section>
+
+<section id="scOut" class="sc-card hidden">
+  <h2>2. Results</h2>
+  <div class="kp"><div><b id="kFound">0</b><span>found on Walmart</span></div><div><b id="kProf">0</b><span>profitable</span></div><div><b id="kBest">—</b><span>best ROI</span></div><div><b id="kNo">0</b><span>not found</span></div></div>
+  <div class="row" style="margin:0 0 10px"><button class="btng" id="scCsv">Download CSV</button><span class="muted2">Click a column to sort. Prices and sellers change often — check the listing before you order.</span></div>
+  <div class="tw"><table class="sc"><thead><tr>
+    <th></th><th data-k="title">Product</th><th data-k="cost">Your cost</th><th data-k="price">Walmart price</th><th data-k="fees">Fees</th><th data-k="profit">Profit</th><th data-k="roi">ROI</th><th data-k="maxCost">Max cost</th><th data-k="salesMonthlyFloor">Sales seen</th><th data-k="sellers">Sellers</th>
+  </tr></thead><tbody id="scBody"></tbody></table></div>
+</section>
+
+<div class="foot"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a><br>© 2026 Lemont Holdings LLC · Margenos is not affiliated with Walmart Inc.</div>
+</div>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://cbxitqfoigfrtaqppsps.supabase.co', ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNieGl0cWZvaWdmcnRhcXBwc3BzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2MTU0OTUsImV4cCI6MjEwNTE5MTQ5NX0.Tlo2nnxxXxCHRlRT0aGGlwtGWukab4wk3yWNKYFdIv4', API = 'https://margenos-production.up.railway.app', GCID = '460973174227-pv8dco5h148dk79gvm2vqqggq9t4p2f8.apps.googleusercontent.com';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(v) { return v == null ? '—' : (v < 0 ? '-$' : '$') + Math.abs(Number(v)).toFixed(2); }
+  var TOKEN = null; try { TOKEN = sessionStorage.getItem('mg_at'); } catch (_) {}
+  var EMAIL = '';
+  function signedIn(t, em) { TOKEN = t; EMAIL = em || ''; try { sessionStorage.setItem('mg_at', t); } catch (_) {} $('scSign').classList.add('hidden'); $('scTool').classList.remove('hidden'); $('scWho').textContent = em ? 'Signed in as ' + em : ''; }
+  function needSign(msg) { $('scTool').classList.add('hidden'); $('scSign').classList.remove('hidden'); if (msg) { $('scSignMsg').className = 'scmsg err'; $('scSignMsg').textContent = msg; } }
+  if (TOKEN) signedIn(TOKEN, ''); else needSign();
+
+  $('scLf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+      body: JSON.stringify({ email: $('scEm').value.trim().toLowerCase(), password: $('scPw').value }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j || {} }; }); })
+      .then(function (res) { if (!res.ok || !res.j.access_token) return needSign('Wrong email or password. Signed up with Google? Use the Google button.'); signedIn(res.j.access_token, (res.j.user || {}).email); })
+      .catch(function () { needSign('Could not reach Margenos — check your connection.'); });
+  });
+  // Google sign-in
+  function hex(b) { return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  var raw = (function () { var a = new Uint8Array(16); crypto.getRandomValues(a); return hex(a); })();
+  var gs = document.createElement('script'); gs.src = 'https://accounts.google.com/gsi/client'; gs.async = true;
+  gs.onload = function () {
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)).then(function (b) {
+      google.accounts.id.initialize({ client_id: GCID, nonce: hex(new Uint8Array(b)), ux_mode: 'popup', callback: function (resp) {
+        fetch(SUPABASE_URL + '/auth/v1/token?grant_type=id_token', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+          body: JSON.stringify({ provider: 'google', id_token: resp.credential, nonce: raw }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j.access_token) signedIn(j.access_token, (j.user || {}).email); else needSign('Google sign-in didn’t finish. Try again.'); })
+          .catch(function () { needSign('Google sign-in didn’t finish. Try again.'); });
+      } });
+      google.accounts.id.renderButton($('scG'), { theme: 'outline', size: 'large', text: 'continue_with', width: 300 });
+    });
+  };
+  document.head.appendChild(gs);
+
+  // Parse pasted text or CSV: find the UPC and cost columns.
+  function splitLine(l) {
+    if (l.indexOf('\t') >= 0) return l.split('\t');
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < l.length; i++) { var c = l[i]; if (c === '"') q = !q; else if (c === ',' && !q) { out.push(cur); cur = ''; } else cur += c; }
+    out.push(cur); return out.map(function (s) { return s.trim(); });
+  }
+  function parse(text) {
+    var lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return [];
+    var head = splitLine(lines[0]).map(function (h) { return h.toLowerCase(); });
+    var iU = head.findIndex(function (h) { return /upc|gtin|ean|barcode/.test(h); });
+    var iC = head.findIndex(function (h) { return /cost|unit|wholesale|price/.test(h) && !/retail|msrp|walmart/.test(h); });
+    var iN = head.findIndex(function (h) { return /name|desc|title|product|item/.test(h) && !/upc|number|#/.test(h); });
+    var start = (iU >= 0 || iC >= 0) ? 1 : 0;
+    var rows = [];
+    for (var k = start; k < lines.length; k++) {
+      var c = splitLine(lines[k]);
+      var u = iU >= 0 ? c[iU] : c.find(function (x) { return /^\d{8,14}$/.test(String(x).replace(/\D/g, '')) && String(x).replace(/[\d\s-]/g, '') === ''; });
+      var cost = iC >= 0 ? c[iC] : c.find(function (x) { return /^\$?\d+(\.\d+)?$/.test(String(x).trim()) && String(x).replace(/\D/g, '').length < 8; });
+      var name = iN >= 0 ? c[iN] : c.find(function (x) { return /[a-z]{3}/i.test(x); });
+      if (u) rows.push({ upc: String(u).replace(/\D/g, ''), cost: cost, name: name || '' });
+    }
+    return rows.slice(0, 200);
+  }
+  function count() { var n = parse($('scIn').value).length; $('scCount').textContent = n ? n + ' product' + (n > 1 ? 's' : '') + ' found in your list' : ''; }
+  $('scIn').addEventListener('input', count);
+  $('scFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { $('scIn').value = r.result; count(); }; r.readAsText(f); });
+
+  var RESULTS = [], SORT = { k: 'roi', dir: -1 };
+  function render() {
+    var list = RESULTS.slice().sort(function (a, b) {
+      if (a.found !== b.found) return a.found ? -1 : 1;
+      var x = a[SORT.k], y = b[SORT.k];
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * SORT.dir;
+    });
+    $('scBody').innerHTML = list.map(function (r) {
+      if (!r.found) return '<tr><td></td><td class="t">' + esc(r.name || r.upc) + '<div class="muted2">UPC ' + esc(r.upc || '?') + ' · ' + (r.reason === 'not-on-walmart' ? 'not on Walmart.com' : r.reason === 'no-upc' ? 'no valid UPC' : 'couldn’t look up') + '</div></td><td class="n">' + money(r.cost) + '</td><td colspan="7" class="muted2">—</td></tr>';
+      var pc = r.profit == null ? '' : r.profit >= 0 ? 'pos' : 'neg';
+      return '<tr><td>' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : '') + '</td>' +
+        '<td class="t"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc((r.title || r.name || '').slice(0, 90)) + '</a><div class="muted2">UPC ' + esc(r.upc) + (r.walmartSells ? ' · <span class="tag">Walmart sells it</span>' : '') + (r.weightLbs == null ? ' · weight unknown' : '') + '</div></td>' +
+        '<td class="n">' + money(r.cost) + '</td><td class="n">' + money(r.price) + '</td><td class="n">' + money(r.fees) + '</td>' +
+        '<td class="n ' + pc + '">' + money(r.profit) + '</td><td class="n ' + pc + '">' + (r.roi == null ? '—' : r.roi + '%') + '</td>' +
+        '<td class="n">' + money(r.maxCost) + '</td><td class="n">' + (r.salesMonthlyFloor ? r.salesMonthlyFloor.toLocaleString() + '+/mo' : '<span class="muted2">not enough data</span>') + '</td>' +
+        '<td class="n">' + (r.sellers == null ? '—' : r.sellers) + '</td></tr>';
+    }).join('');
+    var found = RESULTS.filter(function (r) { return r.found; });
+    var prof = found.filter(function (r) { return r.profit != null && r.profit > 0; });
+    var best = prof.reduce(function (m, r) { return r.roi != null && (m == null || r.roi > m) ? r.roi : m; }, null);
+    $('kFound').textContent = found.length; $('kProf').textContent = prof.length; $('kBest').textContent = best == null ? '—' : best + '%'; $('kNo').textContent = RESULTS.length - found.length;
+  }
+  document.querySelectorAll('table.sc th[data-k]').forEach(function (th) { th.addEventListener('click', function () { var k = th.getAttribute('data-k'); SORT = { k: k, dir: SORT.k === k ? -SORT.dir : -1 }; render(); }); });
+
+  $('scGo').addEventListener('click', function () {
+    var rows = parse($('scIn').value);
+    var m = $('scMsg');
+    if (!rows.length) { m.className = 'scmsg err'; m.textContent = 'We couldn’t find any UPCs. Put one product per line: UPC, cost.'; return; }
+    $('scGo').disabled = true; m.className = 'scmsg'; m.textContent = 'Checking ' + rows.length + ' products on Walmart… this takes about ' + Math.max(5, Math.ceil(rows.length / 4)) + ' seconds.';
+    fetch(API + '/api/tools/supplier-check', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN },
+      body: JSON.stringify({ rows: rows, useWFS: $('scWfs').checked, prep: Number($('scPrep').value) || 0 }) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j || {} }; }); })
+      .then(function (res) {
+        $('scGo').disabled = false;
+        if (res.status === 401) return needSign('Your session ended. Sign in again.');
+        if (res.status === 402) { m.className = 'scmsg err'; m.innerHTML = 'Start your 14-day free trial to use the checker. <a href="/signup/?login=1" style="color:#39FF14">Start trial</a>'; return; }
+        if (!res.j.success) { m.className = 'scmsg err'; m.textContent = res.j.message || 'Something went wrong. Try again.'; return; }
+        m.textContent = ''; RESULTS = res.j.results || []; SORT = { k: 'roi', dir: -1 }; render(); $('scOut').classList.remove('hidden'); $('scOut').scrollIntoView({ behavior: 'smooth' });
+      })
+      .catch(function () { $('scGo').disabled = false; m.className = 'scmsg err'; m.textContent = 'Could not reach Margenos — check your connection.'; });
+  });
+
+  $('scCsv').addEventListener('click', function () {
+    var cols = ['upc', 'name', 'title', 'url', 'cost', 'price', 'referral', 'fulfillment', 'fees', 'profit', 'roi', 'margin', 'maxCost', 'salesMonthlyFloor', 'sellers', 'walmartSells', 'found'];
+    var lines = [cols.join(',')].concat(RESULTS.map(function (r) { return cols.map(function (c) { var v = r[c]; v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = 'margenos-supplier-check.csv'; a.click();
+  });
+})();
+</script>
+</body></html>
