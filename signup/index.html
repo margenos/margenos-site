@@ -221,7 +221,23 @@ fbq('track', 'PageView');
   <div class="orline">Get the app</div>
   <div class="stores"><a class="store" data-store="chrome" href="https://chromewebstore.google.com/detail/margenos-walmart-seller-t/pomkafoddncmlmpjaapaiaapcbpkdiee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.2 5.5A10 10 0 0 1 12 2z" fill="#EA4335"/><path d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 16.33 9.5L20.66 7z" fill="#FBBC04"/><path d="M12 22A10 10 0 0 1 4.2 5.5l4.13 7.5A5 5 0 0 0 16.33 14.5L12 22z" fill="#34A853"/><circle cx="12" cy="12" r="3.6" fill="#4285F4" stroke="#fff" stroke-width="1.4"/></svg><span><small>Add to</small>Chrome</span></a><a class="store" data-store="play" href="https://play.google.com/store/apps/details?id=com.margenos.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8 13.6 12 4 21.2c-.4-.2-.7-.7-.7-1.3V4.1c0-.6.3-1.1.7-1.3z" fill="#34A853"/><path d="m16.8 8.9-3.2 3.1L4 2.8l.3-.1c.4-.1.8 0 1.2.2l11.3 6z" fill="#FBBC04"/><path d="M16.8 15.1 5.5 21.1c-.4.2-.8.3-1.2.2l-.3-.1 9.6-9.2 3.2 3.1z" fill="#EA4335"/><path d="m20.1 13.4-3.3 1.7-3.2-3.1 3.2-3.1 3.3 1.7c.9.5.9 2.3 0 2.8z" fill="#4285F4"/></svg><span><small>Get it on</small>Google Play</span></a><a class="store" href="https://apps.apple.com/us/app/margenos-reseller-scanner/id6818601239" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Download on the</small>App Store</span></a></div>
   <p class="storenote">Same account on Chrome, iPhone and Android.</p>
-  <p class="fine">Already have an account? Open Margenos in Chrome or the app and log in.</p>
+  <p class="fine">Already have an account? <a href="?login=1" id="toLogin">Log in to start your trial</a></p>
+</section>
+
+<section id="loginView" class="hidden">
+  <h1>Log in to start your trial</h1>
+  <p class="sub" style="margin-bottom:16px">Use the account you already made. You’ll pick a plan next — 14 days free, cancel anytime.</p>
+  <form class="card" id="lf" novalidate>
+    <div class="sso"><div id="gbtn2" class="gbtn" aria-label="Continue with Google"></div></div>
+    <div class="orline">or log in with email</div>
+    <label for="lem">Email</label>
+    <input id="lem" type="email" autocomplete="email" inputmode="email" required>
+    <label for="lpw">Password</label>
+    <input id="lpw" type="password" autocomplete="current-password" required>
+    <button id="lgo" type="submit">Log in</button>
+    <p class="fine" style="margin:10px 0 0;text-align:center"><a href="#" id="lforgot">Forgot password?</a> · <a href="/signup/">New here? Sign up</a></p>
+    <div class="msg" id="lmsg" role="alert"></div>
+  </form>
 </section>
 
 <section id="planView" class="hidden">
@@ -340,7 +356,7 @@ fbq('track', 'PageView');
   function saveToken(t) { TOKEN = t || null; try { if (t) sessionStorage.setItem('mg_at', t); else sessionStorage.removeItem('mg_at'); } catch (_) {} }
   function loadToken() { try { return sessionStorage.getItem('mg_at'); } catch (_) { return null; } }
   function $(id) { return document.getElementById(id); }
-  function show(id) { document.querySelector('.wrap').classList.toggle('wide', id === 'planView'); ['formView','planView','doneView','confirmedView','readyView','linkErrView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); }); window.scrollTo(0, 0); }
+  function show(id) { document.querySelector('.wrap').classList.toggle('wide', id === 'planView'); ['formView','loginView','planView','doneView','confirmedView','readyView','linkErrView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); }); window.scrollTo(0, 0); }
 
   // Landing back from the confirmation email.
   var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
@@ -364,6 +380,41 @@ fbq('track', 'PageView');
     $('planSub').textContent = 'No charge was made. Pick a plan whenever you are ready — the first 14 days are free.';
     show('planView');
   }
+
+
+  // Log in (account already made, trial never started) -> plan step.
+  (function () {
+    function lfail(t, ok) { var m = $('lmsg'); m.className = 'msg' + (ok ? '' : ' err'); m.textContent = t; }
+    if (query.get('login') === '1' && !location.hash) show('loginView');
+    $('lf').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = $('lem').value.trim().toLowerCase(), pw = $('lpw').value;
+      if (!em || !pw) return lfail('Enter your email and password.');
+      $('lgo').disabled = true; lfail('Logging in…', true);
+      fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON, 'Authorization': 'Bearer ' + ANON },
+        body: JSON.stringify({ email: em, password: pw })
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j || {} }; }); })
+        .then(function (res) {
+          $('lgo').disabled = false;
+          if (!res.ok || !res.j.access_token) {
+            var t = String(res.j.error_description || res.j.msg || '');
+            if (/confirm/i.test(t)) return lfail('Confirm your email first — check your inbox for the link from Margenos.');
+            return lfail('Wrong email or password. Signed up with Google? Use the Google button above.');
+          }
+          lfail('', true); saveToken(res.j.access_token); show('planView');
+        })
+        .catch(function () { $('lgo').disabled = false; lfail('Could not reach Margenos — check your connection.'); });
+    });
+    $('lforgot').addEventListener('click', function (e) {
+      e.preventDefault();
+      var em = $('lem').value.trim();
+      if (!em) return lfail('Type your email above, then click Forgot password.');
+      fetch(API + '/api/auth/forgot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em }) })
+        .then(function (r) { return r.json(); }).then(function (j) { lfail(j.message || 'Check your email for a reset link.', true); })
+        .catch(function () { lfail('Could not send the link. Try again.'); });
+    });
+  })();
 
   // Where this customer came from, saved on their account (see mg_src above).
   function signupSource() {
@@ -473,6 +524,7 @@ fbq('track', 'PageView');
     });
     var box = $('gbtn');
     google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'center', width: Math.min(400, box.offsetWidth || 320) });
+    try { var box2 = $('gbtn2'); if (box2) google.accounts.id.renderButton(box2, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'center', width: 320 }); } catch (_) {}
   }).catch(function () { $('gbtn').style.display = 'none'; });
 
   // Apple: set up ahead of time so the click opens the popup right away
