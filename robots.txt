@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /connect/
 
 Sitemap: https://margenos.com/sitemap.xml
