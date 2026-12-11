@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /connect/
 Disallow: /supplier-check/
+Disallow: /finds/
 
 Sitemap: https://margenos.com/sitemap.xml
