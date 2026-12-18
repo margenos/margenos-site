@@ -131,7 +131,13 @@ fbq('track', 'PageView');
 </head><body><div class="wrap">
 <a class="brand" href="/" aria-label="Margenos home"><svg viewBox="282 227 460 534" aria-hidden="true"><path d="M335 708V420L512 586L689 280V708" fill="none" stroke="#39FF14" stroke-width="106" stroke-linecap="round" stroke-linejoin="round"/></svg>ARGENOS</a>
 
-<section>
+<div class="card" id="declined" style="display:none;border-color:#E5384B">
+  <p style="margin:0 0 8px;font-weight:800;font-size:18px">Your card was declined</p>
+  <p id="declinedWhy" style="margin:0 0 14px;font-size:15px"></p>
+  <a href="/signup/" style="display:block;text-align:center;background:#39FF14;color:#050A18;font-weight:800;padding:13px 16px;border-radius:12px;text-decoration:none">Try a different card</a>
+  <p style="margin:12px 0 0;font-size:13px;opacity:.75">Still stuck? Write to <a href="mailto:support@margenos.com">support@margenos.com</a>.</p>
+</div>
+<section id="started">
   <h1>Your 14-day trial has started</h1>
   <p class="sub">Nothing is charged until the trial ends, and you can cancel anytime before then in Settings → Manage subscription.</p>
   <div class="card">
@@ -166,13 +172,34 @@ fbq('track', 'PageView');
   try { window.__mgTok = sessionStorage.getItem('mg_at'); sessionStorage.removeItem('mg_at'); } catch (_) {}
   // Google Ads "Trial start" conversion label. Empty = not set up yet; the page still works.
   var TRIAL_SEND_TO = 'AW-18477315728/HP6pCLm4upAdEJDt1epE';
-  if (!sid || !window.gtag) return;
+  if (!sid) return;
+  // Every card gets a $1 check a second or two after Stripe sends people here;
+  // a declined one cancels the trial. Ask before saying it started, and only
+  // count a trial for ads once it is real (or the check can't be reached).
+  var API = 'https://margenos-production.up.railway.app/api/billing/checkout-status?session_id=' + encodeURIComponent(sid);
+  var tries = 0, counted = false;
+  function count() {
+    if (counted || !window.gtag) return; counted = true;
   try {
     window.gtag('event', 'begin_trial', { transaction_id: sid });
     if (TRIAL_SEND_TO) window.gtag('event', 'conversion', { send_to: TRIAL_SEND_TO, value: 34.99, currency: 'USD', transaction_id: sid });
     if (window.ttq) window.ttq.track('Subscribe');
     if (window.fbq) window.fbq('track', 'StartTrial', { value: 0, currency: 'USD' }, { eventID: sid });
   } catch (_) {}
+  }
+  function check() {
+    fetch(API).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.state === 'declined') {
+        document.getElementById('declinedWhy').textContent = 'We check every card with a $1 hold that is released right away, and ' + j.reason + '. Your free trial did not start and nothing was charged.';
+        document.getElementById('declined').style.display = 'block';
+        document.getElementById('started').style.display = 'none';
+        return;
+      }
+      if (j.state === 'pending' && ++tries < 6) return setTimeout(check, 1500);
+      count();
+    }).catch(count);
+  }
+  setTimeout(check, 1200);
 })();
 </script>
 <script>
