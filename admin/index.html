@@ -57,7 +57,8 @@
   </header>
 
   <div class="stats" id="stats"></div>
-  <p class="mute" id="projNote" style="margin:-12px 0 18px;font-size:12px"></p>
+  <div class="tbl" style="margin:-8px 0 10px"><table id="split"></table></div>
+  <p class="mute" id="projNote" style="margin:0 0 18px;font-size:12px"></p>
 
   <h2>Customers <span class="mute" id="custNote"></span></h2>
   <div class="tabs" id="custTabs"></div>
@@ -119,7 +120,12 @@
     var c = m.conversion;
     $('projNote').textContent = 'Projected = paying customers who aren\u2019t cancelling (' + money(m.keepMrr) + ') + trials ' +
       (c && c.used != null ? 'at your real trial \u2192 paid rate of ' + Math.round(c.used * 100) + '% (' + c.converted + ' of ' + c.ended + ' trials that ended in the last ' + c.days + ' days paid)' : 'all converting (not enough ended trials yet to use a real rate)') +
-      '. Past-due customers (' + money(m.pastDueMrr) + '/mo) are left out until they pay. If every trial converts: ' + money(m.ifTrialsConvert) + '/mo.';
+      '. Apple trials can\u2019t be told apart from paying Apple customers yet, so they count as paying. Past-due customers (' + money(m.pastDueMrr) + '/mo) are left out until they pay. If every trial converts: ' + money(m.ifTrialsConvert) + '/mo.';
+    var aNet = m.appleMrr * 0.85;
+    $('split').innerHTML = '<tr><th>Where it comes from</th><th>Subscribers</th><th>MRR</th><th>ARR</th><th>You keep (after Apple\u2019s 15%)</th></tr>' +
+      '<tr><td>Stripe (website, Chrome, Android)</td><td>' + m.stripeCount + '</td><td>' + money(m.stripeMrr) + '</td><td>' + money(m.stripeMrr * 12) + '</td><td>' + money(m.stripeMrr) + ' <span class="mute">before Stripe fees</span></td></tr>' +
+      '<tr><td>Apple (iPhone app)</td><td>' + m.appleCount + '</td><td>' + money(m.appleMrr) + '</td><td>' + money(m.appleMrr * 12) + '</td><td>' + money(aNet) + '</td></tr>' +
+      '<tr><td><b>Total</b></td><td>' + (m.stripeCount + m.appleCount) + '</td><td><b>' + money(m.stripeMrr + m.appleMrr) + '</b></td><td><b>' + money((m.stripeMrr + m.appleMrr) * 12) + '</b></td><td><b>' + money(m.stripeMrr + aNet) + '</b> <span class="mute">/mo \u00b7 ' + money((m.stripeMrr + aNet) * 12) + '/yr</span></td></tr>';
     $('stats').innerHTML = st.map(function (s) { return '<div class="stat"><div class="v ' + s[2] + '">' + esc(s[1]) + '</div><div class="l">' + s[0] + '</div></div>'; }).join('');
     $('custNote').textContent = 'list prices — coupons (e.g. Founding member $10 off) not taken off';
 
