@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Margenos Admin</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root { --bg:#050A18; --card:#0D1526; --line:rgba(255,255,255,.08); --tx:#F2F6FF; --mute:#8A97B4; --g:#39FF14; --r:#FF5A6E; --y:#FFC24B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 18px 60px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+  .brand { font-weight:900; letter-spacing:.5px; font-size:18px; }
+  .brand b { color:var(--g); }
+  .mute { color:var(--mute); }
+  button, .btn { background:transparent; color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--g); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:22px; }
+  .stat { background:var(--card); padding:14px 16px; }
+  .stat .v { font-size:22px; font-weight:800; }
+  .stat .l { color:var(--mute); font-size:12px; }
+  h2 { font-size:15px; margin:26px 0 8px; display:flex; gap:10px; align-items:baseline; }
+  h2 .mute { font-weight:400; font-size:13px; }
+  .tbl { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--mute); font-weight:600; font-size:12px; background:var(--card); }
+  tr:last-child td { border-bottom:0; }
+  td.sum { white-space:normal; min-width:280px; }
+  .tag { font-size:12px; font-weight:700; }
+  .ok { color:var(--g); } .bad { color:var(--r); } .warn { color:var(--y); }
+  .tabs { display:flex; gap:6px; margin:0 0 8px; }
+  .tabs button.on { border-color:var(--g); color:var(--g); }
+  #login { max-width:360px; margin:12vh auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; }
+  #login input { width:100%; margin:6px 0 10px; padding:10px; border-radius:8px; border:1px solid var(--line); background:#081022; color:var(--tx); font:inherit; }
+  #login .go { width:100%; background:var(--g); color:#050A18; font-weight:800; border:0; padding:10px; }
+  #lmsg { min-height:20px; margin-top:10px; color:var(--r); }
+  .hidden { display:none; }
+  a { color:var(--g); }
+</style>
+</head><body>
+<div id="login" class="hidden">
+  <div class="brand" style="margin-bottom:14px">M<b>ARGENOS</b> admin</div>
+  <div id="gbtn" style="margin-bottom:14px"></div>
+  <div class="mute" style="font-size:12px;margin-bottom:6px">or with email</div>
+  <input id="em" type="email" placeholder="Email" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="go" id="lgo">Sign in</button>
+  <div id="lmsg"></div>
+</div>
+
+<div class="wrap hidden" id="app">
+  <header>
+    <div class="brand">M<b>ARGENOS</b> admin</div>
+    <div><span class="mute" id="asof"></span> <button id="refresh">Refresh</button> <button id="out">Sign out</button></div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Customers <span class="mute" id="custNote"></span></h2>
+  <div class="tabs" id="custTabs"></div>
+  <div class="tbl"><table id="cust"></table></div>
+
+  <h2>Support tickets <span class="mute">from the help chat</span></h2>
+  <div class="tbl"><table id="tix"></table></div>
+
+  <h2>Card checks declined <span class="mute">last 14 days · trial cancelled by the $1 check</span></h2>
+  <div class="tbl"><table id="cards"></table></div>
+
+  <h2>New signups <span class="mute">last 14 days</span></h2>
+  <div class="tbl"><table id="signups"></table></div>
+
+  <h2>Emails sent today <span class="mute">by the support script</span></h2>
+  <div class="tbl"><table id="mails"></table></div>
+</div>
+
+<script>
+(function () {
+  var SUPA = 'https://cbxitqfoigfrtaqppsps.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNieGl0cWZvaWdmcnRhcXBwc3BzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2MTU0OTUsImV4cCI6MjEwNTE5MTQ5NX0.Tlo2nnxxXxCHRlRT0aGGlwtGWukab4wk3yWNKYFdIv4';
+  var API = 'https://margenos-production.up.railway.app';
+  var GOOGLE_CLIENT_ID = '460973174227-pv8dco5h148dk79gvm2vqqggq9t4p2f8.apps.googleusercontent.com';
+  var TOKEN = null, DATA = null, TAB = 'live';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function day(t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—'; }
+  function ago(t) { if (!t) return '—'; var m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago'; }
+  function save(t) { TOKEN = t; try { t ? sessionStorage.setItem('mg_admin', t) : sessionStorage.removeItem('mg_admin'); } catch (_) {} }
+  function showLogin(msg) { $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('lmsg').textContent = msg || ''; }
+
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch(API + path, { method: opts.method || 'GET', headers: Object.assign({ 'Authorization': 'Bearer ' + TOKEN }, opts.body ? { 'Content-Type': 'application/json' } : {}), body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); });
+  }
+
+  function load() {
+    $('asof').textContent = 'Loading…';
+    api('/api/admin/overview').then(function (x) {
+      if (x.status === 401) { save(null); return showLogin('Signed out — sign in again.'); }
+      if (x.status === 403) { save(null); return showLogin('That account is not an admin.'); }
+      if (!x.j.success) { $('asof').textContent = 'Could not load: ' + (x.j.error || x.status); return; }
+      DATA = x.j; $('login').classList.add('hidden'); $('app').classList.remove('hidden'); render();
+    }).catch(function () { $('asof').textContent = 'Could not reach the server.'; });
+  }
+
+  function render() {
+    var m = DATA.money;
+    $('asof').textContent = 'Updated ' + new Date(DATA.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    var st = [
+      ['MRR', money(m.mrr), 'ok'], ['ARR', money(m.arr), ''], ['Paying', m.activeCount, ''],
+      ['On trial', m.trialCount, ''], ['MRR if trials convert', money(m.ifTrialsConvert), ''],
+      ['Past due', m.pastDue, m.pastDue ? 'bad' : ''], ['Cancelling', m.cancelling, m.cancelling ? 'warn' : '']
+    ];
+    $('stats').innerHTML = st.map(function (s) { return '<div class="stat"><div class="v ' + s[2] + '">' + esc(s[1]) + '</div><div class="l">' + s[0] + '</div></div>'; }).join('');
+    $('custNote').textContent = 'list prices — coupons (e.g. Founding member $10 off) not taken off';
+
+    var groups = { live: function (c) { return !/^canceled/.test(c.status); }, past_due: function (c) { return /^past_due/.test(c.status); }, trialing: function (c) { return /^trialing/.test(c.status); }, canceled: function (c) { return /^canceled/.test(c.status); } };
+    var names = { live: 'Current', past_due: 'Past due', trialing: 'Trials', canceled: 'Cancelled' };
+    $('custTabs').innerHTML = Object.keys(groups).map(function (k) { return '<button data-tab="' + k + '" class="' + (k === TAB ? 'on' : '') + '">' + names[k] + ' (' + DATA.customers.filter(groups[k]).length + ')</button>'; }).join('');
+    var rows = DATA.customers.filter(groups[TAB]);
+    $('cust').innerHTML = '<tr><th>Email</th><th>Plan</th><th>Status</th><th>Renews / ends</th><th>Scans this month</th><th>Customer since</th><th></th></tr>' +
+      (rows.length ? rows.map(function (c) {
+        var cls = /^past_due/.test(c.status) ? 'bad' : /cancels|^canceled/.test(c.status) ? 'warn' : /^active/.test(c.status) ? 'ok' : '';
+        return '<tr><td>' + esc(c.email) + (c.name ? ' <span class="mute">' + esc(c.name) + '</span>' : '') + '</td><td>' + esc(c.plan) + ' · ' + (c.interval === 'year' ? 'yearly' : 'monthly') + ' <span class="mute">' + c.source + '</span></td><td class="tag ' + cls + '">' + esc(c.status.replace('_', ' ')) + '</td><td>' + day(c.renews) + '</td><td>' + c.scans + '</td><td>' + day(c.since) + '</td><td>' +
+          (c.source === 'Stripe' ? '<button data-link="' + c.userId + '">Copy billing link</button>' : '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="mute">None</td></tr>');
+
+    var open = DATA.tickets.filter(function (t) { return t.status !== 'resolved'; });
+    $('tix').innerHTML = '<tr><th>Ticket</th><th>When</th><th>Customer</th><th>Type</th><th>Summary</th><th></th></tr>' +
+      (DATA.tickets.length ? DATA.tickets.map(function (t) {
+        var done = t.status === 'resolved';
+        return '<tr' + (done ? ' class="mute"' : '') + '><td>' + t.ref + '</td><td>' + ago(t.created) + '</td><td><a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a></td><td>' + esc(t.category) + '</td><td class="sum">' + esc(t.summary) + '</td><td>' +
+          (done ? 'Done' : '<button data-resolve="' + t.id + '">Mark done</button>') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="mute">No tickets</td></tr>');
+    document.title = (open.length ? '(' + open.length + ') ' : '') + 'Margenos Admin';
+
+    $('cards').innerHTML = '<tr><th>Customer</th><th>Last try</th><th>Reason</th><th>Tries</th><th>Now</th></tr>' +
+      (DATA.cardChecks.length ? DATA.cardChecks.map(function (c) {
+        return '<tr><td>' + esc(c.email) + '</td><td>' + ago(c.at) + '</td><td>' + esc(String(c.code).replace(/_/g, ' ')) + '</td><td>' + c.attempts + '</td><td class="tag ' + (c.nowHasPlan ? 'ok">Started a plan' : 'bad">No plan') + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="mute">None — tracking started Dec 17</td></tr>');
+
+    $('signups').innerHTML = '<tr><th>Email</th><th>Signed up</th><th>Trial</th><th>Scans this month</th></tr>' +
+      (DATA.signups.length ? DATA.signups.map(function (s) {
+        var cls = s.state === 'trialing' || s.state === 'active' || s.state === 'apple' ? 'ok' : s.state === 'card declined' ? 'bad' : 'mute';
+        return '<tr><td>' + esc(s.email) + '</td><td>' + ago(s.created) + '</td><td class="tag ' + cls + '">' + esc(s.state.replace('_', ' ')) + '</td><td>' + s.scans + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" class="mute">None</td></tr>');
+
+    var label = { finds: 'Daily finds', alerts: 'Price alerts', weekly: 'Weekly recap', trial_end: 'Trial ending', pastdue: 'Payment failed', yearly_offer: 'Yearly offer', cardmail: 'Card declined', no_trial: 'Start your trial', trial_unused: 'Trial not used yet' };
+    var keys = Object.keys(DATA.emailsToday);
+    $('mails').innerHTML = '<tr><th>Email</th><th>Sent</th></tr>' + (keys.length ? keys.sort().map(function (k) {
+      var base = k.replace(/_\d+[hd]$/, ''), suf = (k.match(/_(\d+[hd])$/) || [])[1];
+      return '<tr><td>' + esc(label[base] || k) + (suf ? ' <span class="mute">(' + suf + ')</span>' : '') + '</td><td>' + DATA.emailsToday[k] + '</td></tr>';
+    }).join('') : '<tr><td colspan="2" class="mute">Nothing yet today</td></tr>');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) { TAB = b.dataset.tab; render(); }
+    if (b.dataset.resolve) { b.disabled = true; api('/api/admin/tickets/' + b.dataset.resolve + '/resolve', { method: 'POST' }).then(function () { load(); }); }
+    if (b.dataset.link) {
+      b.disabled = true;
+      api('/api/admin/billing-link', { method: 'POST', body: { userId: b.dataset.link } }).then(function (x) {
+        if (!x.j.link) { b.textContent = 'Failed'; return; }
+        (navigator.clipboard ? navigator.clipboard.writeText(x.j.link) : Promise.reject()).then(function () { b.textContent = 'Copied (14 days)'; }, function () { prompt('Billing link (works 14 days):', x.j.link); b.disabled = false; });
+      });
+    }
+  });
+  $('refresh').onclick = load;
+  $('out').onclick = function () { save(null); showLogin(''); };
+
+  // Email + password
+  $('lgo').onclick = function () {
+    var em = $('em').value.trim(), pw = $('pw').value;
+    if (!em || !pw) return ($('lmsg').textContent = 'Enter your email and password.');
+    $('lmsg').textContent = '';
+    fetch(SUPA + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON, 'Authorization': 'Bearer ' + ANON }, body: JSON.stringify({ email: em, password: pw }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j.access_token) return ($('lmsg').textContent = 'Wrong email or password.'); save(j.access_token); load(); })
+      .catch(function () { $('lmsg').textContent = 'Could not reach Margenos.'; });
+  };
+
+  // Google, the same way the signup page does it (ID token → Supabase session)
+  function hex(b) { return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  var nonce = (function () { var a = new Uint8Array(16); crypto.getRandomValues(a); return hex(a); })();
+  var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = function () {
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)).then(function (buf) {
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, nonce: hex(new Uint8Array(buf)), ux_mode: 'popup', callback: function (resp) {
+        fetch(SUPA + '/auth/v1/token?grant_type=id_token', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON, 'Authorization': 'Bearer ' + ANON }, body: JSON.stringify({ provider: 'google', id_token: resp.credential, nonce: nonce }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (!j.access_token) return ($('lmsg').textContent = 'Google sign-in failed.'); save(j.access_token); load(); })
+          .catch(function () { $('lmsg').textContent = 'Google sign-in failed.'; });
+      } });
+      google.accounts.id.renderButton($('gbtn'), { theme: 'filled_black', size: 'large', width: 308, text: 'signin_with' });
+    });
+  };
+  document.head.appendChild(s);
+
+  try { TOKEN = sessionStorage.getItem('mg_admin'); } catch (_) {}
+  if (TOKEN) load(); else showLogin('');
+})();
+</script>
+</body></html>
