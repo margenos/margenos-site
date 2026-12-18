@@ -16,7 +16,7 @@
   .mute { color:var(--mute); }
   button, .btn { background:transparent; color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; cursor:pointer; }
   button:hover { border-color:var(--g); }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:22px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:22px; }
   .stat { background:var(--card); padding:14px 16px; }
   .stat .v { font-size:22px; font-weight:800; }
   .stat .l { color:var(--mute); font-size:12px; }
@@ -57,6 +57,7 @@
   </header>
 
   <div class="stats" id="stats"></div>
+  <p class="mute" id="projNote" style="margin:-12px 0 18px;font-size:12px"></p>
 
   <h2>Customers <span class="mute" id="custNote"></span></h2>
   <div class="tabs" id="custTabs"></div>
@@ -111,9 +112,14 @@
     $('asof').textContent = 'Updated ' + new Date(DATA.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     var st = [
       ['MRR', money(m.mrr), 'ok'], ['ARR', money(m.arr), ''], ['Paying', m.activeCount, ''],
-      ['On trial', m.trialCount, ''], ['MRR if trials convert', money(m.ifTrialsConvert), ''],
+      ['On trial', m.trialCount, ''],
+      ['Projected MRR', money(m.projectedMrr), 'ok'], ['Projected ARR', money(m.projectedArr), ''],
       ['Past due', m.pastDue, m.pastDue ? 'bad' : ''], ['Cancelling', m.cancelling, m.cancelling ? 'warn' : '']
     ];
+    var c = m.conversion;
+    $('projNote').textContent = 'Projected = paying customers who aren\u2019t cancelling (' + money(m.keepMrr) + ') + trials ' +
+      (c && c.used != null ? 'at your real trial \u2192 paid rate of ' + Math.round(c.used * 100) + '% (' + c.converted + ' of ' + c.ended + ' trials that ended in the last ' + c.days + ' days paid)' : 'all converting (not enough ended trials yet to use a real rate)') +
+      '. Past-due customers (' + money(m.pastDueMrr) + '/mo) are left out until they pay. If every trial converts: ' + money(m.ifTrialsConvert) + '/mo.';
     $('stats').innerHTML = st.map(function (s) { return '<div class="stat"><div class="v ' + s[2] + '">' + esc(s[1]) + '</div><div class="l">' + s[0] + '</div></div>'; }).join('');
     $('custNote').textContent = 'list prices — coupons (e.g. Founding member $10 off) not taken off';
 
