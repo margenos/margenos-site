@@ -137,7 +137,9 @@
       (rows.length ? rows.map(function (c) {
         var cls = /^past_due/.test(c.status) ? 'bad' : /cancels|^canceled/.test(c.status) ? 'warn' : /^active/.test(c.status) ? 'ok' : '';
         return '<tr><td>' + esc(c.email) + (c.name ? ' <span class="mute">' + esc(c.name) + '</span>' : '') + '</td><td>' + esc(c.plan) + ' · ' + (c.interval === 'year' ? 'yearly' : 'monthly') + ' <span class="mute">' + c.source + '</span></td><td class="tag ' + cls + '">' + esc(c.status.replace('_', ' ')) + '</td><td>' + day(c.renews) + '</td><td>' + c.scans + '</td><td>' + day(c.since) + '</td><td>' +
-          (c.source === 'Stripe' ? '<button data-link="' + c.userId + '">Copy billing link</button>' : '') + '</td></tr>';
+          (c.source === 'Stripe' && /^canceled/.test(c.status) && c.subscriptionId && c.cancelledAt && Date.now() - Date.parse(c.cancelledAt) < 14 * 864e5 && Date.parse(c.renews) > Date.now()
+            ? '<button data-restore="' + esc(c.subscriptionId) + '" data-email="' + esc(c.email) + '">Restore</button>'
+            : c.source === 'Stripe' ? '<button data-link="' + c.userId + '">Copy billing link</button>' : '') + '</td></tr>';
       }).join('') : '<tr><td colspan="7" class="mute">None</td></tr>');
 
     var open = DATA.tickets.filter(function (t) { return t.status !== 'resolved'; });
@@ -172,6 +174,14 @@
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tab) { TAB = b.dataset.tab; render(); }
     if (b.dataset.resolve) { b.disabled = true; api('/api/admin/tickets/' + b.dataset.resolve + '/resolve', { method: 'POST' }).then(function () { load(); }); }
+    if (b.dataset.restore) {
+      if (!confirm('Restore ' + b.dataset.email + '\u2019s subscription? Same plan and card, no charge before the date it would have renewed.')) return;
+      b.disabled = true; b.textContent = 'Restoring\u2026';
+      api('/api/admin/restore-subscription', { method: 'POST', body: { subscriptionId: b.dataset.restore } }).then(function (x) {
+        if (!x.j.success) { b.textContent = 'Failed: ' + (x.j.error || x.status); return; }
+        b.textContent = 'Restored'; setTimeout(load, 1500);
+      });
+    }
     if (b.dataset.link) {
       b.disabled = true;
       api('/api/admin/billing-link', { method: 'POST', body: { userId: b.dataset.link } }).then(function (x) {
