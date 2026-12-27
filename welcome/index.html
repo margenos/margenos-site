@@ -127,6 +127,11 @@ fbq('track', 'PageView');
   .store.soon:hover { border-color:rgba(255,255,255,0.22); }
   .store.soon svg { width:20px; height:20px; }
   .pick { margin:0 0 6px; color:#F2F6FF; font-weight:800; font-size:17px; }
+  .first .fsub { margin:0 0 4px; font-size:14px; color:#94A3C4; }
+  .first .btn2 { margin-top:10px; }
+  .first .tip { margin:2px 0 0; padding:12px 14px; border-radius:12px; background:rgba(57,255,20,0.07); font-size:14px; color:#C3CEE4; }
+  .first .tip b { color:#F2F6FF; }
+  @media (prefers-color-scheme: light) { .pick { color:#0B1220; } .first .fsub, .first .tip { color:#384457; } .first .tip b { color:#0B1220; } .first .tip { background:rgba(14,124,46,0.07); } }
 </style>
 </head><body><div class="wrap">
 <a class="brand" href="/" aria-label="Margenos home"><svg viewBox="282 227 460 534" aria-hidden="true"><path d="M335 708V420L512 586L689 280V708" fill="none" stroke="#39FF14" stroke-width="106" stroke-linecap="round" stroke-linejoin="round"/></svg>ARGENOS</a>
@@ -153,11 +158,15 @@ fbq('track', 'PageView');
   <button id="pwSave" type="button" style="margin-top:12px;width:100%">Save password</button>
   <div id="pwMsg" role="alert" style="margin-top:10px;font-size:14px;font-weight:600"></div>
 </div>
-  <div class="card" style="margin-top:14px">
+  <div class="card first" style="margin-top:14px">
+    <p class="pick">Do your first check in 2 minutes</p>
+    <p class="fsub">The quickest way to see what Margenos does is to check one real product. Here’s how:</p>
     <ol class="steps">
-      <li id="loginStep"><b>Open Margenos and log in</b> with the email and password you just created. In Chrome, pin it from the puzzle-piece menu.</li>
-      <li><b>Scan a barcode or open any Walmart.com product</b> and your profit, fees, stock counts and Buy Box show up.</li>
+      <li id="loginStep"><b>Open Margenos and log in</b> with the email and password you just created. In Chrome, pin it from the puzzle-piece menu so it’s always one click away.</li>
+      <li><b>Open a real Walmart.com product.</b> Try this one, a snack pack that sells thousands a month: <a class="btn2" id="sampleBtn" href="https://www.walmart.com/ip/Ruffles-Potato-Chips-Variety-Pack-1-Oz-18-Count/15990174834" target="_blank" rel="noopener">Open a sample product</a></li>
+      <li><b>Read the panel.</b> Margenos shows your profit after Walmart and WFS fees, estimated monthly sales, every seller with their stock, and who has the Buy Box. Type your buy cost to see your ROI.</li>
     </ol>
+    <p class="tip"><b>On your phone?</b> Open the app and scan the barcode on anything in your kitchen. A cereal box or a soda can works.</p>
   </div>
   <p class="fine">Questions? Write to <a href="mailto:support@margenos.com">support@margenos.com</a>.</p>
 </section>
